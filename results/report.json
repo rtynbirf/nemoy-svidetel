@@ -5,7 +5,7 @@
     "role": "свидетель = сведёт",
     "principle": "H_до ⊆ H_после"
   },
-  "generated_at": "2026-11-27T16:48:24Z",
+  "generated_at": "2026-11-27T17:04:34Z",
   "pid1_invariant": {
     "description": "PID1 — постоянный алгоритм интеграции; PID0 — изменяющаяся конфигурация среды",
     "pid1_fingerprint": "fixed-integrator-0.8.3",

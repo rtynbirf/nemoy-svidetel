@@ -25,6 +25,26 @@ python3 genesis.py --out results    # демонстрационный прог�
 python3 genesis.py --verify         # целостность журнала и хешей
 ```
 
+## Документация
+
+Полная документация в [`docs/`](docs/) — начало с [INDEX.md](docs/INDEX.md):
+
+| Документ | Что содержит |
+| -------- | ------------ |
+| [docs/INDEX.md](docs/INDEX.md) | Навигация по всей документации |
+| [docs/DOCTRINE.md](docs/DOCTRINE.md) | Принципы, инварианты, архитектурные обязательства (18 разделов) |
+| [docs/CATALOG.md](docs/CATALOG.md) | Полный каталог диалога (6 категорий, ~30 групп, ничего не сжато) |
+| [docs/GENEALOGY.md](docs/GENEALOGY.md) | Родословная v0.1 → v0.8.3 со ссылками на релизы и SHA-256 |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Дорожная карта v0.8.4 → v0.8.8 со статусами и критериями |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Словарь терминов и математических обозначений |
+
+## Релизы (genealogy preserved)
+
+Все версии от v0.1 до v0.8.3 сохранены как [GitHub Releases](https://github.com/rtynbirf/nemoy-svidetel/releases)
+с оригинальными SHA-256. Каждая версия — точка в эволюции концепции. v0.8.3
+не отменяет v0.7; v0.7 не отменяет v0.6; и т.д. `H_до ⊆ H_после` applies и к
+самой родословной.
+
 ## Архитектура
 
 Различаем три объекта:
