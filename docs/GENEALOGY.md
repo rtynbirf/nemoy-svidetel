@@ -340,3 +340,100 @@ v0.8.3 — Branch Reconciliation Engine: СВИДЕТЕЛЬ = СВЕДЁТ
 - [ROADMAP.md](ROADMAP.md) — следующие рубежи v0.8.4-v0.8.8
 - [GLOSSARY.md](GLOSSARY.md) — словарь терминов
 - [INDEX.md](INDEX.md) — навигация
+
+
+---
+
+### v0.9.0 — DGF-NCG ядро + 5 некомпенсируемых gates (коллега)
+
+**Release:** [v0.9.2](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.2) (включает v0.9.0-v0.9.2)
+
+**Что добавлено (коллега GPT-6, автономно):**
+
+- 5 некомпенсируемых gates (Markov / Kolmogorov / Lyapunov)
+- `GateResult` + `GateStatus` enum
+- `kolmogorov_proxy` через zlib
+- `Finding.all_mandatory_passed()` — integration gate
+- Архитектурный принцип: **ни один score не компенсирует failed gate**
+
+### v0.9.1 — Усиленный Lyapunov-gate + unit tests (коллега)
+
+- Усиленный `_gate_stability_lyapunov` (3 инварианта: source immutability, order invariance, perturbation tolerance)
+- Unit tests + README
+
+### v0.9.2 — MutationLab (коллега)
+
+**Release:** [v0.9.2](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.2)
+**SHA-256:** `28adfb48a2ac74528682cafe281acf91a5a96cbd88f2ac856f2353cfa62e35f4`
+
+- `MutationLab` класс
+- `mutate_drop_relation`, `mutate_flip_constraint`, `mutate_change_origin`
+- `detect_sensitivity(original_branches, mutation_fn)`
+- 12/12 PASS (verified)
+
+**Что коллега выбросил из v0.8.3 (мы вернём в v0.9.3):**
+- `HyperRelation` + `materialize_hyperrelations()`
+- `AppendOnlyLedger.verify_chain()`
+- `genesis.py` CLI (`--out`, `--verify`)
+- `results/report.json`
+
+### v0.9.3 — Мерж (наш + коллега)
+
+**Release:** [v0.9.3](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.3)
+**SHA-256:** см. релиз
+
+**Что в мерже:**
+
+Сохранено из v0.8.3 (наш):
+- `HyperRelation` + `materialize_hyperrelations()`
+- `AppendOnlyLedger.verify_chain()`
+- `genesis.py` CLI (`--out`, `--verify`, `--mutation-lab`)
+- `results/report.json` с gates + complexity + mutations summary
+
+Добавлено из v0.9.2 (коллега):
+- 5 некомпенсируемых gates
+- `GateResult` + `GateStatus` enum
+- `kolmogorov_proxy`
+- `MutationLab` класс
+- `Finding.all_mandatory_passed()`
+- 3 дополнительные LIMITATIONS
+
+**Результат:**
+- 27/27 PASS (12 v0.8.3 + 15 v0.9.2/v0.9.3 merged)
+- 7 ветвей → 24 findings → 24 hyperrelations → 42 ledger events, chain intact
+- Все инварианты удержаны: H_до⊆H_после, immutable, chain, non-compensatory, SYNTHESIS_CANDIDATE not certified
+
+**Принципиальное достижение:** коллега и мы работали параллельно над одной
+концепцией. v0.9.3 — точка, где две линии сошлись без потери ни того, ни другого.
+`H_до ⊆ H_после` applies и к самой родословной: v0.8.3 и v0.9.2 оба сохранены
+как релизы, v0.9.3 не отменяет ни одного.
+
+---
+
+## Линия эволюции (расширенная)
+
+```
+v0.1  — первый каркас: 3 конфигурации, 9 записей, хеш-цепочка
+   ↓
+v0.2  — динамический PID0, фиксированный PID1, 4 перспективы
+   ↓
+v0.3  — 4 уровня становления: комбинация / структура / функция / целое
+   ↓
+v0.4  — причинная генеалогия: CREATED → TRANSFORMED → RETIRED → REUSED
+   ↓
+v0.5  — прошлое как материал будущего
+   ↓
+v0.6  — генеалогия невозникшего: H^+ ∪ H^- ∪ H^?
+   ↓
+v0.7  — контрпримерная проверка: 9/9 сценариев, 7/7 PASS
+   ↓
+v0.8  — контур недоверия: PID1 ≠ свидетель ≠ аудитор
+   ↓
+v0.8.3 — Branch Reconciliation Engine (наш): СВИДЕТЕЛЬ = СВЕДЁТ
+         12/12 PASS, H_до ⊆ H_после, 6 типов результатов
+   ↓
+v0.9.0-v0.9.2 — DGF-NCG (коллега): 5 некомпенсируемых gates + MutationLab
+   ↓
+v0.9.3 — Мерж: наш + коллега. HyperRelation сохранён, verify_chain сохранён,
+         CLI сохранён + gates + MutationLab + Kolmogorov. 27/27 PASS.
+```

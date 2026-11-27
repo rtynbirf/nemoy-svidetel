@@ -4,8 +4,8 @@
 > Начни здесь, если хочешь понять проект с нуля.
 
 **Repo:** [github.com/rtynbirf/nemoy-svidetel](https://github.com/rtynbirf/nemoy-svidetel)
-**Текущая версия:** v0.8.3 — Branch Reconciliation Engine
-**Статус:** 12/12 PASS · все инварианты удержаны
+**Текущая версия:** v0.9.3 — DGF-NCG + HyperRelation + verify_chain (мерж v0.8.3 + v0.9.2)
+**Статус:** 27/27 PASS · все инварианты удержаны · некомпенсируемые gates · MutationLab
 
 ---
 
@@ -119,10 +119,12 @@ SYNTHESIS_CANDIDATE ≠ целое
 | [v0.5](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.5) | Прошлое как материал будущего | `5ee0e201...` |
 | [v0.6](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.6) | Генеалогия невозникшего | `0328a23b...` |
 | [v0.7](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.7) | Контрпримерная проверка | `ce33bc31...` |
-| [v0.8.3](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.8.3) | Branch Reconciliation Engine | `c90b90aa...` |
+| [v0.8.3](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.8.3) | Branch Reconciliation Engine (наш) | `c90b90aa...` |
+| [v0.9.2](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.2) | DGF-NCG + MutationLab (коллега) | `28adfb48...` |
+| [v0.9.3](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.3) | **Мерж: наш + коллега** | см. релиз |
 
-Все SHA-256 совпадают с заявленными коллегой GPT-6. v0.8.3 — единственный,
-где SHA от фактической сборки (12/12 PASS).
+Все SHA-256 совпадают с заявленными коллегой GPT-6 (v0.1-v0.9.2) и проверены на fresh clone.
+v0.8.3 — 12/12 PASS. v0.9.2 — 12/12 PASS. v0.9.3 — 27/27 PASS (мерж).
 
 ---
 
@@ -147,14 +149,17 @@ append-only, sha256-цепочка, якорь = `sha256(keyword)`. Это «с�
 git clone https://github.com/rtynbirf/nemoy-svidetel.git
 cd nemoy-svidetel
 
-# Тесты (12 PASS)
+# Тесты (27 PASS — 12 v0.8.3 + 15 v0.9.2/v0.9.3)
 python3 -m pytest -q tests/
 
-# Демонстрационный прогон + отчёт
+# Демонстрационный прогон + отчёт (gates + mutations summary)
 python3 genesis.py --out results
 
-# Целостность журнала и хешей
+# Целостность журнала, хешей, инвариантов
 python3 genesis.py --verify
+
+# Демонстрация MutationLab (3 мутации + detect_sensitivity)
+python3 genesis.py --mutation-lab
 ```
 
 ---

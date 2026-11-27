@@ -1,14 +1,16 @@
 {
   "engine": {
     "name": "НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine",
-    "version": "0.8.3",
+    "version": "0.9.3-DGF-NCG",
     "role": "свидетель = сведёт",
-    "principle": "H_до ⊆ H_после"
+    "principle": "H_до ⊆ H_после",
+    "architecture": "DGF-NCG + HyperRelation + verify_chain",
+    "architectural_principle": "Порождение ≠ Наблюдение ≠ Подтверждение; ни один score не компенсирует failed gate"
   },
-  "generated_at": "2026-11-27T17:04:34Z",
+  "generated_at": "2026-11-27T17:27:10Z",
   "pid1_invariant": {
     "description": "PID1 — постоянный алгоритм интеграции; PID0 — изменяющаяся конфигурация среды",
-    "pid1_fingerprint": "fixed-integrator-0.8.3",
+    "pid1_fingerprint": "fixed-integrator-0.9.3-DGF-NCG",
     "invariant_held": true
   },
   "input": {
@@ -97,7 +99,669 @@
   },
   "findings": [
     {
-      "finding_id": "0fd61a2174d0",
+      "finding_id": "01bd4a6d1b4c",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4773, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 612,
+        "compressed_len": 301,
+        "ratio": 0.4918,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "05fe2d4de70e",
+      "result_type": "CONTINUATION",
+      "participants": [
+        "branch-A",
+        "branch-C"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "EXPLICIT_PARENT_REFERENCE",
+      "evidence": [
+        "child:branch-C",
+        "parent:branch-A"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": true,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "at least one relation supported by data",
+          "evidence": []
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "explicit parent reference present",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4524, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 598,
+        "compressed_len": 277,
+        "ratio": 0.4632,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "0fd64b8afc47",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-E"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4756, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 620,
+        "compressed_len": 305,
+        "ratio": 0.4919,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "16a95fc282ff",
+      "result_type": "INCOMPATIBLE",
+      "participants": [
+        "branch-D",
+        "branch-E"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "CONSTRAINT_CONFLICT",
+      "evidence": [
+        "conflicting_constraint:temperature"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "FAIL",
+          "detail": "constraint conflicts: ['temperature']",
+          "evidence": [
+            "temperature"
+          ]
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "at least one relation supported by data",
+          "evidence": []
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "incompatibility is observational",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4229, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 560,
+        "compressed_len": 246,
+        "ratio": 0.4393,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "502413453ca5",
+      "result_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "SHARED_TYPED_ELEMENTS",
+      "evidence": [
+        "element:r1:type:resource"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": true,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "at least one relation supported by data",
+          "evidence": []
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 633,
+        "compressed_len": 270,
+        "ratio": 0.4265,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "59e0a164b9dc",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4712, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 565,
+        "compressed_len": 276,
+        "ratio": 0.4885,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "640e2c1601f5",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4754, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 616,
+        "compressed_len": 303,
+        "ratio": 0.4919,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "7192c4780e7b",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4738, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 569,
+        "compressed_len": 278,
+        "ratio": 0.4886,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "86f242aa35ee",
+      "result_type": "SYNTHESIS_CANDIDATE",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "SHARED_RESOURCE_AND_COMPLEMENTARY_CAPABILITIES",
+      "evidence": [
+        "capability:capture",
+        "capability:transform",
+        "shared_element:r1"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": true,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "at least one relation supported by data",
+          "evidence": []
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 695,
+        "compressed_len": 305,
+        "ratio": 0.4388,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "925e33ece8c1",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4682, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 574,
+        "compressed_len": 282,
+        "ratio": 0.4913,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "960d0b82f629",
       "result_type": "CROSSING",
       "participants": [
         "branch-A",
@@ -117,90 +781,62 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": true,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "at least one relation supported by data",
+          "evidence": []
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 712,
+        "compressed_len": 303,
+        "ratio": 0.4256,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "21808e955f45",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-E",
-        "branch-G"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "29ad194cacd1",
+      "finding_id": "a7b4a4febb03",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-B",
-        "branch-G"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "3c3441792604",
-      "result_type": "CONTINUATION",
-      "participants": [
-        "branch-A",
         "branch-C"
       ],
       "contexts": [
         "PID0-ALPHA"
       ],
-      "basis": "EXPLICIT_PARENT_REFERENCE",
-      "evidence": [
-        "child:branch-C",
-        "parent:branch-A"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "3f3e300114be",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
-        "branch-F"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
       "basis": "NO_SUPPORTED_RELATION_FOUND",
       "evidence": [
         "available_data_did_not_establish_a_relation"
@@ -209,79 +845,56 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4632, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 611,
+        "compressed_len": 295,
+        "ratio": 0.4828,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "50a85b1c78d3",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-G"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "53cc25e73699",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-D"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "5425acf05835",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-D"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "58c212cb0322",
+      "finding_id": "b104fe8e3221",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-A",
@@ -298,12 +911,323 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.465, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 620,
+        "compressed_len": 303,
+        "ratio": 0.4887,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "653a4ee94452",
+      "finding_id": "b2955b92861f",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4802, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 578,
+        "compressed_len": 285,
+        "ratio": 0.4931,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "baf5d69f7862",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4754, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 616,
+        "compressed_len": 301,
+        "ratio": 0.4886,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "bf9e29bd98d4",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4714, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 569,
+        "compressed_len": 278,
+        "ratio": 0.4886,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "c08f9a8d534d",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-D"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
+      ],
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4635, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 615,
+        "compressed_len": 300,
+        "ratio": 0.4878,
+        "complexity_hint": "low"
+      }
+    },
+    {
+      "finding_id": "e6ec3e299cc9",
       "result_type": "MATCH",
       "participants": [
         "branch-A",
@@ -320,15 +1244,57 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": true,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "at least one relation supported by data",
+          "evidence": []
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 636,
+        "compressed_len": 274,
+        "ratio": 0.4308,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "70b3168e8903",
+      "finding_id": "ea495ffff015",
       "result_type": "UNKNOWN",
       "participants": [
-        "branch-B",
+        "branch-C",
         "branch-E"
       ],
       "contexts": [
@@ -342,80 +1308,56 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4528, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 573,
+        "compressed_len": 274,
+        "ratio": 0.4782,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "7bbeaac39c2c",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-C"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "8eebd712d51f",
-      "result_type": "INCOMPATIBLE",
-      "participants": [
-        "branch-D",
-        "branch-E"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ],
-      "basis": "CONSTRAINT_CONFLICT",
-      "evidence": [
-        "conflicting_constraint:temperature"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "8f4a78945ee7",
-      "result_type": "SYNTHESIS_CANDIDATE",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ],
-      "basis": "SHARED_RESOURCE_AND_COMPLEMENTARY_CAPABILITIES",
-      "evidence": [
-        "capability:capture",
-        "capability:transform",
-        "shared_element:r1"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "907bb51d5a15",
+      "finding_id": "eaee4996632a",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-F",
@@ -432,38 +1374,59 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4204, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 570,
+        "compressed_len": 260,
+        "ratio": 0.4561,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "9735798ef219",
+      "finding_id": "eb49bab44346",
       "result_type": "UNKNOWN",
       "participants": [
-        "branch-E",
-        "branch-F"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "98f64b9b8117",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
+        "branch-A",
         "branch-G"
       ],
       "contexts": [
@@ -478,15 +1441,59 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4752, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 612,
+        "compressed_len": 300,
+        "ratio": 0.4902,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "9d44fda0e159",
+      "finding_id": "f14ba0cb4d74",
       "result_type": "UNKNOWN",
       "participants": [
-        "branch-C",
+        "branch-D",
         "branch-F"
       ],
       "contexts": [
@@ -501,39 +1508,60 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4764, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 573,
+        "compressed_len": 281,
+        "ratio": 0.4904,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "b5998aa58e8d",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-F"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "ba853dea3316",
+      "finding_id": "f73c52bd9ec3",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-C",
-        "branch-E"
+        "branch-D"
       ],
       "contexts": [
         "PID0-ALPHA"
@@ -546,35 +1574,56 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4487, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
+      ],
+      "complexity": {
+        "raw_len": 568,
+        "compressed_len": 271,
+        "ratio": 0.4771,
+        "complexity_hint": "low"
+      }
     },
     {
-      "finding_id": "c1fbef373831",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-F"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "e39be4515d1d",
+      "finding_id": "fda6a00b5ff0",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-B",
@@ -591,335 +1640,59 @@
         "Правила эвристические и ограничены заданной моделью данных.",
         "Сходство не доказывает общего происхождения.",
         "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+        "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+        "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+        "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
       ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "fb98865dc28c",
-      "result_type": "MATCH",
-      "participants": [
-        "branch-A",
-        "branch-B"
+      "engine_version": "0.9.3-DGF-NCG",
+      "all_mandatory_gates_passed": false,
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context",
+          "evidence": []
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains",
+          "evidence": [
+            "coverage:partial"
+          ]
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "no causal anchors — no relation found",
+          "evidence": []
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4742, hint=low",
+          "evidence": []
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change",
+          "evidence": []
+        }
       ],
-      "contexts": [
-        "PID0-ALPHA"
-      ],
-      "basis": "SHARED_TYPED_ELEMENTS",
-      "evidence": [
-        "element:r1:type:resource"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
-    },
-    {
-      "finding_id": "ff017fe92df4",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-G"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "evidence": [
-        "available_data_did_not_establish_a_relation"
-      ],
-      "limitations": [
-        "Правила эвристические и ограничены заданной моделью данных.",
-        "Сходство не доказывает общего происхождения.",
-        "Временная последовательность сама по себе не доказывает причинность.",
-        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
-      ],
-      "engine_version": "0.8.3"
+      "complexity": {
+        "raw_len": 615,
+        "compressed_len": 302,
+        "ratio": 0.4911,
+        "complexity_hint": "low"
+      }
     }
   ],
   "hyperrelations": [
     {
-      "relation_id": "00bfc92ee52d",
-      "finding_id": "9d44fda0e159",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-F"
-      ],
-      "provenance": [
-        "transcript:gamma",
-        "transcript:zeta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "0bb611a25e61",
-      "finding_id": "fb98865dc28c",
-      "relation_type": "MATCH",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ],
-      "provenance": [
-        "experiment:001",
-        "experiment:002",
-        "transcript:alpha",
-        "transcript:beta"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "171dcab492a7",
-      "finding_id": "ff017fe92df4",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-G"
-      ],
-      "provenance": [
-        "transcript:eta",
-        "transcript:gamma"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "1a0780cbad02",
-      "finding_id": "58c212cb0322",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-E"
-      ],
-      "provenance": [
-        "experiment:001",
-        "transcript:alpha",
-        "transcript:epsilon"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "27824c1b9ad0",
-      "finding_id": "98f64b9b8117",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
-        "branch-G"
-      ],
-      "provenance": [
-        "transcript:delta",
-        "transcript:eta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "27c64d02af5e",
-      "finding_id": "b5998aa58e8d",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-F"
-      ],
-      "provenance": [
-        "experiment:001",
-        "transcript:alpha",
-        "transcript:zeta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "28c411fbc763",
-      "finding_id": "907bb51d5a15",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-F",
-        "branch-G"
-      ],
-      "provenance": [
-        "transcript:eta",
-        "transcript:zeta"
-      ],
-      "contexts": [
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "352e7a32343b",
-      "finding_id": "53cc25e73699",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-D"
-      ],
-      "provenance": [
-        "experiment:001",
-        "transcript:alpha",
-        "transcript:delta"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "399c52f23086",
-      "finding_id": "70b3168e8903",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-E"
-      ],
-      "provenance": [
-        "experiment:002",
-        "transcript:beta",
-        "transcript:epsilon"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "55f816ba645d",
-      "finding_id": "e39be4515d1d",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-D"
-      ],
-      "provenance": [
-        "experiment:002",
-        "transcript:beta",
-        "transcript:delta"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "666fc11290a8",
-      "finding_id": "ba853dea3316",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-E"
-      ],
-      "provenance": [
-        "transcript:epsilon",
-        "transcript:gamma"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "6dbd91e13f22",
-      "finding_id": "3f3e300114be",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
-        "branch-F"
-      ],
-      "provenance": [
-        "transcript:delta",
-        "transcript:zeta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "7c2a5c8cfba5",
-      "finding_id": "50a85b1c78d3",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-G"
-      ],
-      "provenance": [
-        "experiment:001",
-        "transcript:alpha",
-        "transcript:eta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "7e9cee9c38b4",
-      "finding_id": "653a4ee94452",
-      "relation_type": "MATCH",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ],
-      "provenance": [
-        "experiment:001",
-        "experiment:002",
-        "transcript:alpha",
-        "transcript:beta"
-      ],
-      "contexts": [
-        "PID0-ALPHA"
-      ]
-    },
-    {
-      "relation_id": "8daaafa5a688",
-      "finding_id": "21808e955f45",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-E",
-        "branch-G"
-      ],
-      "provenance": [
-        "transcript:epsilon",
-        "transcript:eta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "9194784a27ad",
-      "finding_id": "29ad194cacd1",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-G"
-      ],
-      "provenance": [
-        "experiment:002",
-        "transcript:beta",
-        "transcript:eta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "91ab5af880c7",
-      "finding_id": "0fd61a2174d0",
+      "relation_id": "11daba1037f9",
+      "finding_id": "960d0b82f629",
       "relation_type": "CROSSING",
       "participants": [
         "branch-A",
@@ -936,43 +1709,8 @@
       ]
     },
     {
-      "relation_id": "9641d85c6de0",
-      "finding_id": "c1fbef373831",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-F"
-      ],
-      "provenance": [
-        "experiment:002",
-        "transcript:beta",
-        "transcript:zeta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "a5fb280a57c7",
-      "finding_id": "9735798ef219",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-E",
-        "branch-F"
-      ],
-      "provenance": [
-        "transcript:epsilon",
-        "transcript:zeta"
-      ],
-      "contexts": [
-        "PID0-ALPHA",
-        "PID0-BETA"
-      ]
-    },
-    {
-      "relation_id": "b9c697a3f408",
-      "finding_id": "7bbeaac39c2c",
+      "relation_id": "129bd97992fd",
+      "finding_id": "a7b4a4febb03",
       "relation_type": "UNKNOWN",
       "participants": [
         "branch-B",
@@ -988,8 +1726,93 @@
       ]
     },
     {
-      "relation_id": "dc6fb9c7558f",
-      "finding_id": "8f4a78945ee7",
+      "relation_id": "1d39516be949",
+      "finding_id": "640e2c1601f5",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-F"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "216487e58fe5",
+      "finding_id": "b104fe8e3221",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-E"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:epsilon"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "36a487165f11",
+      "finding_id": "16a95fc282ff",
+      "relation_type": "INCOMPATIBLE",
+      "participants": [
+        "branch-D",
+        "branch-E"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:epsilon"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "37c4c9b8296c",
+      "finding_id": "eaee4996632a",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-F",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:eta",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "4dc9b39ea9d3",
+      "finding_id": "502413453ca5",
+      "relation_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "provenance": [
+        "experiment:001",
+        "experiment:002",
+        "transcript:alpha",
+        "transcript:beta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "4ddcf725e7fc",
+      "finding_id": "86f242aa35ee",
       "relation_type": "SYNTHESIS_CANDIDATE",
       "participants": [
         "branch-A",
@@ -1006,8 +1829,76 @@
       ]
     },
     {
-      "relation_id": "e5f4f98b3fbf",
-      "finding_id": "3c3441792604",
+      "relation_id": "575ba708fc25",
+      "finding_id": "b2955b92861f",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-F"
+      ],
+      "provenance": [
+        "transcript:epsilon",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "5fd01f7c24b5",
+      "finding_id": "e6ec3e299cc9",
+      "relation_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "provenance": [
+        "experiment:001",
+        "experiment:002",
+        "transcript:alpha",
+        "transcript:beta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "6291735a4ebc",
+      "finding_id": "c08f9a8d534d",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-D"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:delta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "6b16be2a9161",
+      "finding_id": "f73c52bd9ec3",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-D"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "7860ff19c412",
+      "finding_id": "05fe2d4de70e",
       "relation_type": "CONTINUATION",
       "participants": [
         "branch-A",
@@ -1023,15 +1914,84 @@
       ]
     },
     {
-      "relation_id": "e7b71acfeaf8",
-      "finding_id": "8eebd712d51f",
-      "relation_type": "INCOMPATIBLE",
+      "relation_id": "8776eac51ce6",
+      "finding_id": "ea495ffff015",
+      "relation_type": "UNKNOWN",
       "participants": [
-        "branch-D",
+        "branch-C",
         "branch-E"
       ],
       "provenance": [
-        "transcript:delta",
+        "transcript:epsilon",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "9d3012197629",
+      "finding_id": "fda6a00b5ff0",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-D"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:delta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "9e1959bff5f4",
+      "finding_id": "eb49bab44346",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-G"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "b4bc5d2c96b1",
+      "finding_id": "925e33ece8c1",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:epsilon",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "b6c4886ddaf3",
+      "finding_id": "0fd64b8afc47",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-E"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
         "transcript:epsilon"
       ],
       "contexts": [
@@ -1039,30 +1999,194 @@
       ]
     },
     {
-      "relation_id": "f373a5690338",
-      "finding_id": "5425acf05835",
+      "relation_id": "c80d49951b4d",
+      "finding_id": "59e0a164b9dc",
       "relation_type": "UNKNOWN",
       "participants": [
         "branch-C",
-        "branch-D"
+        "branch-G"
       ],
       "provenance": [
-        "transcript:delta",
+        "transcript:eta",
         "transcript:gamma"
       ],
       "contexts": [
-        "PID0-ALPHA"
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "cc5694289fe6",
+      "finding_id": "01bd4a6d1b4c",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-G"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "d354847eeffa",
+      "finding_id": "7192c4780e7b",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "d815fd66151d",
+      "finding_id": "baf5d69f7862",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-F"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "ddb3ae811983",
+      "finding_id": "f14ba0cb4d74",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-F"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "ea0ebc01ad63",
+      "finding_id": "bf9e29bd98d4",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-F"
+      ],
+      "provenance": [
+        "transcript:gamma",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
       ]
     }
   ],
+  "gates_summary": {
+    "total_gates": 120,
+    "pass": 83,
+    "fail": 1,
+    "unknown": 36,
+    "not_tested": 0,
+    "findings_with_all_mandatory_passed": 5,
+    "findings_total": 24,
+    "mandatory_gates": [
+      "integrity",
+      "possibility_coverage",
+      "causality_local",
+      "complexity_consistency",
+      "stability_lyapunov"
+    ],
+    "principle": "Некомпенсируемые: все обязательные gates должны PASS; ни один score не компенсирует failed gate"
+  },
+  "mutation_lab": {
+    "description": "Намеренные мутации для проверки чувствительности свидетеля (v0.8.6)",
+    "mutations": [
+      {
+        "name": "mutate_drop_relation",
+        "result": {
+          "changed": true,
+          "base_types": [
+            "CROSSING",
+            "MATCH",
+            "SYNTHESIS_CANDIDATE"
+          ],
+          "after_types": [
+            "CROSSING",
+            "MATCH",
+            "SYNTHESIS_CANDIDATE"
+          ],
+          "base_count": 4,
+          "after_count": 3,
+          "sources_intact": true
+        }
+      },
+      {
+        "name": "mutate_flip_constraint",
+        "result": {
+          "changed": true,
+          "base_types": [
+            "UNKNOWN"
+          ],
+          "after_types": [
+            "UNKNOWN"
+          ],
+          "base_count": 1,
+          "after_count": 1,
+          "sources_intact": true
+        }
+      },
+      {
+        "name": "mutate_change_origin",
+        "result": {
+          "changed": true,
+          "base_types": [
+            "CROSSING",
+            "MATCH",
+            "SYNTHESIS_CANDIDATE"
+          ],
+          "after_types": [
+            "CROSSING",
+            "MATCH",
+            "SYNTHESIS_CANDIDATE"
+          ],
+          "base_count": 4,
+          "after_count": 4,
+          "sources_intact": true
+        }
+      }
+    ],
+    "principle": "Если свидетель не чувствует мутацию — это слабость свидетеля"
+  },
   "ledger": {
-    "events_count": 25,
+    "events_count": 42,
     "chain_ok": true,
     "chain_message": "chain intact",
-    "last_event_type": "REBUTTAL",
+    "last_event_type": "FINDING_CREATED",
     "rebuttal_demonstration": {
-      "rebuted_finding_id": "653a4ee94452",
-      "rebuttal_event_id": "22714815443c",
+      "rebuted_finding_id": "502413453ca5",
+      "rebuttal_event_id": "0973275d153a",
       "note": "Опровержение добавляет новое событие, не удаляя прежнее заключение"
     }
   },
@@ -1070,20 +2194,45 @@
     "H_before_subset_H_after": true,
     "branches_immutable": true,
     "ledger_chain_intact": true,
-    "synthesis_candidate_not_certified": true
+    "synthesis_candidate_not_certified": true,
+    "non_compensatory_gates": true,
+    "hyperrelation_preserved": true,
+    "verify_chain_preserved": true
   },
   "limitations": [
     "Правила эвристические и ограничены заданной моделью данных.",
     "Сходство не доказывает общего происхождения.",
     "Временная последовательность сама по себе не доказывает причинность.",
-    "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+    "SYNTHESIS_CANDIDATE не является подтверждением целостности.",
+    "Колмогоровский прокси — сжатие, а не точная K-сложность.",
+    "Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.",
+    "Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей."
   ],
   "what_is_not_proven": [
-    "Автоматический поиск всех возможных комбинаций без ограничения размера группы",
-    "Причинный аудит через интервенции и контрольные сценарии",
-    "Полноценный поиск нереализованных возможностей",
+    "Автоматический поиск всех возможных комбинаций без ограничения размера группы (>3 ветвей)",
+    "Полноценный причинный аудит через интервенции (causality_local — только Markov-blanket локализация)",
+    "Полноценный поиск нереализованных возможностей (possibility_coverage — только UNKNOWN, не REFUTED)",
     "Независимое воспроизведение результатов другим механизмом",
     "Проверка переносимости функций между разными PID0",
-    "Реальная независимость шести исследовательских перспектив"
-  ]
+    "Реальная независимость шести исследовательских перспектив (текущий уровень I1)",
+    "Аналитический Ляпунов (используется численный прокси по конечным возмущениям)",
+    "Точная колмогоровская сложность (используется zlib-прокси)",
+    "MutationLab пока мутирует данные, а не код самого свидетеля"
+  ],
+  "integration_with_v083": {
+    "preserved": [
+      "HyperRelation + materialize_hyperrelations()",
+      "AppendOnlyLedger.verify_chain()",
+      "genesis.py CLI (--out, --verify)",
+      "results/report.json"
+    ],
+    "added_from_v092": [
+      "5 non-compensatory gates (integrity, possibility_coverage, causality_local, complexity_consistency, stability_lyapunov)",
+      "GateResult + GateStatus enum (PASS/FAIL/UNKNOWN/NOT_TESTED)",
+      "kolmogorov_proxy through zlib (complexity hint high/medium/low)",
+      "MutationLab class (mutate_drop_relation, mutate_flip_constraint, mutate_change_origin, detect_sensitivity)",
+      "Finding.all_mandatory_passed() — integration gate",
+      "3 additional LIMITATIONS (Kolmogorov/Lyapunov/Markov honest about proxy nature)"
+    ]
+  }
 }

@@ -459,3 +459,87 @@ G(P_a) = G(P_b) = T
 - [GENEALOGY.md](GENEALOGY.md) — родословная v0.1 → v0.8.3
 - [ROADMAP.md](ROADMAP.md) — следующие рубежи v0.8.4-v0.8.8
 - [INDEX.md](INDEX.md) — навигация
+
+
+---
+
+## Дополнения v0.9.3 (от коллеги + мерж)
+
+### DGF-NCG
+**Detached Genealogical Findings with Non-Compensatory Gates.** Архитектура
+v0.9.0-v0.9.2 от коллеги GPT-6. Свидетель не наследует правила PID1, проверяет
+через 5 некомпенсируемых gates.
+
+### Gate
+Один из 5 некомпенсируемых проверяющих контуров в DGFNCGEngine:
+- `integrity` — нет конфликтов constraints
+- `possibility_coverage` — UNKNOWN, не REFUTED, если ничего не найдено
+- `causality_local` — Markov-blanket локализация
+- `complexity_consistency` — Kolmogorov proxy: high complexity + sparse evidence → FAIL
+- `stability_lyapunov` — source immutability + order invariance + perturbation tolerance
+
+### GateResult
+`dataclass(frozen=True)`: `name / status / detail / evidence`. Результат одного
+gate для конкретного Finding.
+
+### GateStatus
+`enum`: `PASS / FAIL / UNKNOWN / NOT_TESTED`. Статус gate.
+
+### Kolmogorov proxy
+`kolmogorov_proxy(data)` — прокси колмогоровской сложности через zlib-сжатие.
+`ratio = compressed/raw`. `complexity_hint`: `low` (<0.55), `medium` (0.55-0.85), `high` (>0.85).
+
+> Честное ограничение: это ПРОКСИ, не точная K-сложность.
+
+### Lyapunov gate
+`_gate_stability_lyapunov` — численный прокси устойчивости по Ляпунову. Три
+инварианта:
+1. Source branches immutable (frozen=True гарантирует)
+2. Order invariance (перестановка входа не меняет ID)
+3. Perturbation tolerance для structural types (MATCH/CROSSING/SYNTHESIS_CANDIDATE/CONTINUATION)
+
+> Честное ограничение: численный прокси по конечным возмущениям, не аналитический.
+
+### Markov-blanket (эвристика)
+В `_gate_causality_local` — эвристическая локализация, не полный граф
+зависимостей. CONTINUATION требует явной parent-ссылки; остальное — только
+структурное/функциональное совпадение, не причинное утверждение.
+
+> Честное ограничение: эвристическая локализация, не полный Markov-blanket.
+
+### MutationLab
+Класс для проверки чувствительности свидетеля (v0.9.2, реализует v0.8.6).
+Методы:
+- `mutate_drop_relation(branch)` — удалить первое отношение
+- `mutate_flip_constraint(branch, key)` — инвертировать constraint
+- `mutate_change_origin(branch)` — изменить origin
+- `detect_sensitivity(original_branches, mutation_fn)` — сравнить findings до/после
+
+> Если свидетель не чувствует мутацию — это слабость свидетеля.
+> Исходные Branch никогда не мутируются (мутации на копиях).
+
+### Некомпенсируемый принцип
+> **Ни один score не компенсирует failed gate.**
+
+Архитектурный принцип v0.9.0. Все обязательные gates должны PASS. Один failed
+gate → Finding не получает статус "all mandatory passed". Реализован через
+`Finding.all_mandatory_passed()`.
+
+### all_mandatory_passed()
+Метод `Finding`: возвращает True только если все 5 обязательных gates
+(`integrity`, `possibility_coverage`, `causality_local`, `complexity_consistency`,
+`stability_lyapunov`) имеют статус PASS. Реализует некомпенсируемый принцип и
+частично — v0.8.8 Genesis Integration Gate.
+
+---
+
+## Обновлённые математические обозначения (v0.9.3)
+
+| Обозначение                | Значение                                                |
+| -------------------------- | ------------------------------------------------------- |
+| `G = (g_1, ..., g_5)`      | кортеж из 5 GateResult для Finding                       |
+| `mandatory(G)`             | подмножество из 5 обязательных gates                    |
+| `all_passed(G)`            | True если все mandatory gates имеют status PASS         |
+| `K(x)` (прокси)            | `len(zlib.compress(canonical_json(x))) / len(canonical_json(x))` |
+| `Λ(branches, result_type)` | численный прокси Ляпунова (3 инварианта)                |
+| `M_blanket(basis)`         | эвристическая Markov-blanket локализация причинности    |
