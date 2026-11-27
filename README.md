@@ -1,3 +1,19 @@
+<div align="center">
+
+<a href="https://github.com/rtynbirf/nemoy-svidetel"><img src="banner.png" width="100%" alt="nemoy-svidetel — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+<!--ФОРЖ:ПАСПОРТ:НАЧАЛО-->
+<div align="center">
+  <img src="revo-page.svg" width="100%" alt="РЕВО-паспорт страницы nemoy-svidetel в каноне ORNAMENTAL MYTHO-REALISM: орнаментальная решётка, медальон-миф, строение файлов, лексикон — по фактическому контенту" />
+</div>
+
+| ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
+|---:|---:|---:|---|---:|
+| 21 | 4 | 11 | 2026-11-27 | 0 |
+<!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
 # НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine v1.1.1
 
 > Свидетель = сведёт. Не наблюдатель, не инспектор, не архивариус, не судья.
