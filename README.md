@@ -5,6 +5,42 @@
 **DGF-NCG v1.0.0 (коллега) + HyperRelation + verify_chain (наш v0.8.3) = v1.1.0 мерж.**
 Python 3.10+, только стандартная библиотека.
 
+## Работающий механизм пасеки
+
+nemoy-svidetel — не изолированный артефакт. Это работающий орган пасеки `rtynbirf`:
+
+- **`nemoy_witness.py`** — скрипт, который читает состояние трёх органов пасеки
+  (factum/meta/noosetka) через GitHub API, производит DGF-NCG Findings, пишет
+  их в append-only `WITNESS_LEDGER.jsonl` с sha256-chain.
+- **`.github/workflows/nemoy-witness.yml`** — cron `13 3 * * *` (daily 03:13 UTC)
+  + workflow_dispatch. Каждый запуск добавляет одну запись в ledger.
+- **`WITNESS_LEDGER.jsonl`** — append-only соты. anchor `sha256('NEMOY-WITNESS')[:12]`.
+  Каждая запись: `prev_hash = sha256(prev raw line)[:12]`. Доступна другим органам.
+- Каждый Finding имеет `detached_statement` + `receipt` (SCITT-inspired, receipt ≠ truth).
+  Любой орган может проверить через `IndependentChecker.verify_dossier()`.
+
+### Что свидетельствует
+
+| орган | что читает | что извлекает |
+|-------|------------|---------------|
+| `factum` | `pulse.json` | pulse_status (LIVE/STALE), chain_ok, beats, last_beat_utc, worlds verdicts |
+| `meta` | `map.json` | repos_count, repos_hash, stars, forks, generated_at |
+| `noosetka` | `noo/snapshot.json` | home state, counters (READY/LIVE/SEALED) |
+
+### Запуск механизма
+
+```bash
+python3 nemoy_witness.py --witness          # измерить органы + записать finding
+python3 nemoy_witness.py --verify-ledger    # целостность sha256-chain
+python3 nemoy_witness.py --last             # показать последний finding
+python3 nemoy_witness.py --dossier          # export reproducibility dossier
+```
+
+Или через GitHub Actions:
+```bash
+gh workflow run nemoy-witness.yml --repo rtynbirf/nemoy-svidetel
+```
+
 ## Что нового в v1.1.0 (относительно v0.9.3 merge)
 
 **Добавлено из v1.0.0 коллеги (8 инкрементальных релизов v0.9.3-dgf → v1.0.0-dgf):**
