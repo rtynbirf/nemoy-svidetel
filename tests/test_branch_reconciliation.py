@@ -27,7 +27,7 @@ def branch(name, **kw):
 class TestDGFNCG(unittest.TestCase):
 
     def test_version(self):
-        self.assertTrue(VERSION.startswith("1.0") or VERSION.startswith("0.9") or VERSION.startswith("1.1"))
+        self.assertTrue(VERSION.startswith("1.0") or VERSION.startswith("0.9") or VERSION.startswith("1.1"))  # 1.1.x
 
     def test_shared_relation_match_crossing(self):
         eng = DGFNCGEngine(seed=1)
@@ -282,7 +282,7 @@ class TestV110MergePreserved(unittest.TestCase):
         self.assertGreater(n, len(findings))
 
     def test_23_version_is_v110(self):
-        self.assertEqual(VERSION, "1.1.0-DGF-NCG-MERGE")
+        self.assertEqual(VERSION, "1.1.1-DGF-NCG-MERGE")
 
     def test_24_self_mutation_present(self):
         """Self-Mutation (force_gate_status + engine_fingerprint) from v0.9.3-dgf."""

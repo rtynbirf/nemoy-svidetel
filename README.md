@@ -1,4 +1,4 @@
-# НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine v1.1.0
+# НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine v1.1.1
 
 > Свидетель = сведёт. Не наблюдатель, не инспектор, не архивариус, не судья.
 
@@ -40,6 +40,16 @@ python3 nemoy_witness.py --dossier          # export reproducibility dossier
 ```bash
 gh workflow run nemoy-witness.yml --repo rtynbirf/nemoy-svidetel
 ```
+
+## Что нового в v1.1.1 (относительно v1.1.0)
+
+**v1.1.1 = v1.1.0 + работающий механизм пасеки:**
+
+- **`nemoy_witness.py`** — скрипт свидетельства: читает factum/meta/noosetka через GitHub API, производит DGF-NCG Findings, пишет в `WITNESS_LEDGER.jsonl`
+- **`WITNESS_LEDGER.jsonl`** — append-only соты с sha256-chain, anchor `sha256('NEMOY-WITNESS')[:12]`
+- **`.github/workflows/nemoy-witness.yml`** — daily cron `13 3 * * *` + dispatch
+- CLI modes: `--witness`, `--verify-ledger`, `--last`, `--dossier`
+- README обновлён секцией «Работающий механизм пасеки»
 
 ## Что нового в v1.1.0 (относительно v0.9.3 merge)
 
@@ -94,9 +104,9 @@ python3 genesis.py --dossier            # Reproducibility Dossier + Round-Trip
 
 ## Релизы (genealogy preserved)
 
-18 релизов на [GitHub](https://github.com/rtynbirf/nemoy-svidetel/releases):
+21 релизов на [GitHub](https://github.com/rtynbirf/nemoy-svidetel/releases):
 v0.1, v0.1-genesis, v0.2-v0.7, v0.8.3 (наш), v0.9.2 (коллега), v0.9.3 (наш merge),
-v0.9.3-dgf → v1.0.0-dgf (8 инкрементальных коллеги), v1.0.0-final, **v1.1.0 (final merge)**.
+v0.9.3-dgf → v1.0.0-dgf (8 инкрементальных коллеги), v1.0.0-final, v1.1.0 (final merge), **v1.1.1 (работающий механизм)**.
 
 ## Демонстрационный прогон
 
@@ -132,7 +142,8 @@ EMERGENT_CORE v0.1 → v0.2 → v0.3 → v0.4 → v0.5 → v0.6 → v0.7 → v0.
 v0.9.0-v0.9.2 (коллега, DGF-NCG начальный) → v0.9.3 (наш merge) →
 v0.9.3-dgf-v1.0.0-dgf (коллега, 8 инкрементальных: Self-Mutation, Detached
 Statement, IndependentChecker, Behavioral Attestation, Integrity Narrative,
-Reproducibility Dossier, Round-Trip) → **v1.1.0 (final merge: всё)**.
+Reproducibility Dossier, Round-Trip) → v1.1.0 (final merge: всё) →
+**v1.1.1 (работающий механизм пасеки: nemoy_witness.py + WITNESS_LEDGER + CI)**.
 
 ## Лицензия
 

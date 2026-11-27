@@ -1,13 +1,13 @@
 {
   "engine": {
     "name": "НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine",
-    "version": "1.1.0-DGF-NCG-MERGE",
+    "version": "1.1.1-DGF-NCG-MERGE",
     "role": "свидетель = сведёт",
     "principle": "H_до ⊆ H_после",
     "architecture": "DGF-NCG v1.0.0 (colleague) + HyperRelation + verify_chain (our v0.8.3) = v1.1.0 merge",
     "architectural_principle": "Порождение ≠ Наблюдение ≠ Подтверждение ≠ Регистрация; ни один score не компенсирует failed gate"
   },
-  "generated_at": "2026-11-27T17:45:46Z",
+  "generated_at": "2026-11-27T18:16:19Z",
   "input": {
     "branches_count": 7,
     "branches": [
@@ -57,280 +57,7 @@
   },
   "findings": [
     {
-      "finding_id": "054258719b29",
-      "result_type": "INCOMPATIBLE",
-      "participants": [
-        "branch-D",
-        "branch-E"
-      ],
-      "basis": "CONSTRAINT_CONFLICT",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4393,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "FAIL",
-          "detail": "constraint conflicts: ['temperature']"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "PASS",
-          "detail": "incompatibility is a positive finding"
-        },
-        {
-          "name": "causality_local",
-          "status": "PASS",
-          "detail": "incompatibility is observational"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4229, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "0b84360b9f7a",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-D"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4911,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4742, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "0d3bf013a2bc",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-D"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4878,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4635, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "10450eeac0b4",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-F"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4886,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4714, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "13349035075f",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-G"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4918,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4773, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "458b227985d1",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-G"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4885,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4712, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "48d84f3403b0",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-D"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4771,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4487, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "5a5799057cde",
+      "finding_id": "008307e6801e",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-B",
@@ -369,163 +96,7 @@
       ]
     },
     {
-      "finding_id": "62ef4e1f00d6",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-F"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4886,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4754, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "6ace3b1916fd",
-      "result_type": "MATCH",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ],
-      "basis": "SHARED_TYPED_ELEMENTS",
-      "all_mandatory_passed": true,
-      "complexity_ratio": 0.4265,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "PASS",
-          "detail": "shared typed elements"
-        },
-        {
-          "name": "causality_local",
-          "status": "PASS",
-          "detail": "local structural/functional evidence only; no strong causal claim asserted"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4028, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "6b95aceb08d5",
-      "result_type": "CROSSING",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ],
-      "basis": "INDEPENDENT_ORIGINS_WITH_SHARED_STRUCTURE",
-      "all_mandatory_passed": true,
-      "complexity_ratio": 0.4256,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "PASS",
-          "detail": "crossing of independent origins"
-        },
-        {
-          "name": "causality_local",
-          "status": "PASS",
-          "detail": "local structural/functional evidence only; no strong causal claim asserted"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4028, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "6c4ad0dcb9c9",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
-        "branch-G"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4886,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4738, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "6fb67a1dcd29",
+      "finding_id": "082ff70a6018",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-E",
@@ -564,358 +135,7 @@
       ]
     },
     {
-      "finding_id": "76c0a76a6b37",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
-        "branch-F"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4904,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4764, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "7e8ffaf685a6",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-C"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4828,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4632, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "8d661af5cede",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-F",
-        "branch-G"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4561,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4204, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "abab6bd79dfe",
-      "result_type": "CONTINUATION",
-      "participants": [
-        "branch-A",
-        "branch-C"
-      ],
-      "basis": "EXPLICIT_PARENT_REFERENCE",
-      "all_mandatory_passed": true,
-      "complexity_ratio": 0.4632,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "PASS",
-          "detail": "explicit continuation"
-        },
-        {
-          "name": "causality_local",
-          "status": "PASS",
-          "detail": "explicit parent reference present"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4524, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "ae5538537be4",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-G"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4902,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4752, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "af9d44a7b06a",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-F"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4919,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4754, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "b897851ab2c1",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-E"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4887,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.465, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "d98b9d9bc2cf",
-      "result_type": "MATCH",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ],
-      "basis": "SHARED_RELATIONS",
-      "all_mandatory_passed": true,
-      "complexity_ratio": 0.4308,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "PASS",
-          "detail": "shared relations"
-        },
-        {
-          "name": "causality_local",
-          "status": "PASS",
-          "detail": "local structural/functional evidence only; no strong causal claim asserted"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4028, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "f64123021197",
-      "result_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-E"
-      ],
-      "basis": "NO_SUPPORTED_RELATION_FOUND",
-      "all_mandatory_passed": false,
-      "complexity_ratio": 0.4782,
-      "complexity_hint": "low",
-      "gates": [
-        {
-          "name": "integrity",
-          "status": "PASS",
-          "detail": "no internal constraint conflicts in shared context"
-        },
-        {
-          "name": "possibility_coverage",
-          "status": "UNKNOWN",
-          "detail": "no supported relation found; unexplored space remains"
-        },
-        {
-          "name": "causality_local",
-          "status": "UNKNOWN",
-          "detail": "insufficient local causal anchors"
-        },
-        {
-          "name": "complexity_consistency",
-          "status": "PASS",
-          "detail": "complexity proxy ratio=0.4528, hint=low"
-        },
-        {
-          "name": "stability_lyapunov",
-          "status": "PASS",
-          "detail": "sources immutable; participant set stable under order change"
-        }
-      ]
-    },
-    {
-      "finding_id": "f8b314223d11",
+      "finding_id": "094d7fb04617",
       "result_type": "UNKNOWN",
       "participants": [
         "branch-E",
@@ -954,7 +174,319 @@
       ]
     },
     {
-      "finding_id": "fe9524dc6171",
+      "finding_id": "169b76052bb7",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-F"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4886,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4754, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "1f2a0bf818d1",
+      "result_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "basis": "SHARED_TYPED_ELEMENTS",
+      "all_mandatory_passed": true,
+      "complexity_ratio": 0.4265,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "shared typed elements"
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "292174941b72",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-F",
+        "branch-G"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4561,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4204, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "3e8194ff4e6f",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-F"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4919,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4754, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "4441d2a9212d",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-D"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4771,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4487, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "493130e8bf4b",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-C"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4828,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4632, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "5fa558675d17",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-G"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4885,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4712, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "69c48732ec5e",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-E"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4887,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.465, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "87060812a966",
       "result_type": "SYNTHESIS_CANDIDATE",
       "participants": [
         "branch-A",
@@ -991,75 +523,489 @@
           "detail": "sources immutable; participant set stable under order change"
         }
       ]
+    },
+    {
+      "finding_id": "8d9aeae71148",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-G"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4902,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4752, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "9572a1194f2a",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-F"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4904,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4764, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "98e3172fce3d",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-D"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4878,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4635, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "9a1108c34aac",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-F"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4886,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4714, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "a6a882493453",
+      "result_type": "INCOMPATIBLE",
+      "participants": [
+        "branch-D",
+        "branch-E"
+      ],
+      "basis": "CONSTRAINT_CONFLICT",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4393,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "FAIL",
+          "detail": "constraint conflicts: ['temperature']"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "incompatibility is a positive finding"
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "incompatibility is observational"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4229, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "acdba456e678",
+      "result_type": "CONTINUATION",
+      "participants": [
+        "branch-A",
+        "branch-C"
+      ],
+      "basis": "EXPLICIT_PARENT_REFERENCE",
+      "all_mandatory_passed": true,
+      "complexity_ratio": 0.4632,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "explicit continuation"
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "explicit parent reference present"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4524, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "af7fc18298b6",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-G"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4886,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4738, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "bd39be295abd",
+      "result_type": "CROSSING",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "basis": "INDEPENDENT_ORIGINS_WITH_SHARED_STRUCTURE",
+      "all_mandatory_passed": true,
+      "complexity_ratio": 0.4256,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "crossing of independent origins"
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "dc9c251c401b",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-E"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4782,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4528, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "dd73a7ddeb02",
+      "result_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "basis": "SHARED_RELATIONS",
+      "all_mandatory_passed": true,
+      "complexity_ratio": 0.4308,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "PASS",
+          "detail": "shared relations"
+        },
+        {
+          "name": "causality_local",
+          "status": "PASS",
+          "detail": "local structural/functional evidence only; no strong causal claim asserted"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4028, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "dedd3d52da38",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-D"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4911,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4742, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
+    },
+    {
+      "finding_id": "f83a87c5cf6e",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-G"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "all_mandatory_passed": false,
+      "complexity_ratio": 0.4918,
+      "complexity_hint": "low",
+      "gates": [
+        {
+          "name": "integrity",
+          "status": "PASS",
+          "detail": "no internal constraint conflicts in shared context"
+        },
+        {
+          "name": "possibility_coverage",
+          "status": "UNKNOWN",
+          "detail": "no supported relation found; unexplored space remains"
+        },
+        {
+          "name": "causality_local",
+          "status": "UNKNOWN",
+          "detail": "insufficient local causal anchors"
+        },
+        {
+          "name": "complexity_consistency",
+          "status": "PASS",
+          "detail": "complexity proxy ratio=0.4773, hint=low"
+        },
+        {
+          "name": "stability_lyapunov",
+          "status": "PASS",
+          "detail": "sources immutable; participant set stable under order change"
+        }
+      ]
     }
   ],
   "hyperrelations": [
     {
-      "relation_id": "0da045b21d17",
-      "finding_id": "b897851ab2c1",
+      "relation_id": "0304d8126c16",
+      "finding_id": "8d9aeae71148",
       "relation_type": "UNKNOWN",
       "participants": [
         "branch-A",
-        "branch-E"
-      ]
-    },
-    {
-      "relation_id": "0fb5280aefba",
-      "finding_id": "6fb67a1dcd29",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-E",
-        "branch-F"
-      ]
-    },
-    {
-      "relation_id": "142eb5a7f0af",
-      "finding_id": "8d661af5cede",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-F",
         "branch-G"
       ]
     },
     {
-      "relation_id": "1d5d0b3e248c",
-      "finding_id": "62ef4e1f00d6",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-F"
-      ]
-    },
-    {
-      "relation_id": "1f1af1c9b4e5",
-      "finding_id": "6ace3b1916fd",
-      "relation_type": "MATCH",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ]
-    },
-    {
-      "relation_id": "20a9b263f543",
-      "finding_id": "6c4ad0dcb9c9",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-D",
-        "branch-G"
-      ]
-    },
-    {
-      "relation_id": "20d25b059b0b",
-      "finding_id": "458b227985d1",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-G"
-      ]
-    },
-    {
-      "relation_id": "357454034d5b",
-      "finding_id": "abab6bd79dfe",
+      "relation_id": "03ed0b1d104f",
+      "finding_id": "acdba456e678",
       "relation_type": "CONTINUATION",
       "participants": [
         "branch-A",
@@ -1067,98 +1013,17 @@
       ]
     },
     {
-      "relation_id": "3c4f12e7f4f5",
-      "finding_id": "13349035075f",
+      "relation_id": "133b92dc75de",
+      "finding_id": "9572a1194f2a",
       "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-G"
-      ]
-    },
-    {
-      "relation_id": "652f2cb7f51e",
-      "finding_id": "48d84f3403b0",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-D"
-      ]
-    },
-    {
-      "relation_id": "708f43574ef2",
-      "finding_id": "10450eeac0b4",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-F"
-      ]
-    },
-    {
-      "relation_id": "79876301f61b",
-      "finding_id": "ae5538537be4",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-A",
-        "branch-G"
-      ]
-    },
-    {
-      "relation_id": "84c093ffb270",
-      "finding_id": "f64123021197",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-C",
-        "branch-E"
-      ]
-    },
-    {
-      "relation_id": "8a9902c9c29a",
-      "finding_id": "0b84360b9f7a",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-D"
-      ]
-    },
-    {
-      "relation_id": "9f19e62ada8e",
-      "finding_id": "af9d44a7b06a",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-F"
-      ]
-    },
-    {
-      "relation_id": "a961e0d85a76",
-      "finding_id": "6b95aceb08d5",
-      "relation_type": "CROSSING",
-      "participants": [
-        "branch-A",
-        "branch-B"
-      ]
-    },
-    {
-      "relation_id": "ad7ecb957bf9",
-      "finding_id": "054258719b29",
-      "relation_type": "INCOMPATIBLE",
       "participants": [
         "branch-D",
-        "branch-E"
+        "branch-F"
       ]
     },
     {
-      "relation_id": "b29f60398986",
-      "finding_id": "5a5799057cde",
-      "relation_type": "UNKNOWN",
-      "participants": [
-        "branch-B",
-        "branch-E"
-      ]
-    },
-    {
-      "relation_id": "c1300c8b0551",
-      "finding_id": "d98b9d9bc2cf",
+      "relation_id": "1836644a408e",
+      "finding_id": "dd73a7ddeb02",
       "relation_type": "MATCH",
       "participants": [
         "branch-A",
@@ -1166,17 +1031,17 @@
       ]
     },
     {
-      "relation_id": "d34631ce03af",
-      "finding_id": "f8b314223d11",
-      "relation_type": "UNKNOWN",
+      "relation_id": "1b8967a9aa46",
+      "finding_id": "a6a882493453",
+      "relation_type": "INCOMPATIBLE",
       "participants": [
-        "branch-E",
-        "branch-G"
+        "branch-D",
+        "branch-E"
       ]
     },
     {
-      "relation_id": "d3cbca87beea",
-      "finding_id": "7e8ffaf685a6",
+      "relation_id": "2a2cb6e711eb",
+      "finding_id": "493130e8bf4b",
       "relation_type": "UNKNOWN",
       "participants": [
         "branch-B",
@@ -1184,17 +1049,116 @@
       ]
     },
     {
-      "relation_id": "d91b69442545",
-      "finding_id": "fe9524dc6171",
-      "relation_type": "SYNTHESIS_CANDIDATE",
+      "relation_id": "34797dfa9882",
+      "finding_id": "094d7fb04617",
+      "relation_type": "UNKNOWN",
       "participants": [
-        "branch-A",
-        "branch-B"
+        "branch-E",
+        "branch-G"
       ]
     },
     {
-      "relation_id": "ea4895c391ca",
-      "finding_id": "0d3bf013a2bc",
+      "relation_id": "35f925899bd0",
+      "finding_id": "af7fc18298b6",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-G"
+      ]
+    },
+    {
+      "relation_id": "43b8fcf268b9",
+      "finding_id": "9a1108c34aac",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-F"
+      ]
+    },
+    {
+      "relation_id": "4a2450be4fe4",
+      "finding_id": "169b76052bb7",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-F"
+      ]
+    },
+    {
+      "relation_id": "4d649b31613f",
+      "finding_id": "082ff70a6018",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-F"
+      ]
+    },
+    {
+      "relation_id": "51808184d9da",
+      "finding_id": "dedd3d52da38",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-D"
+      ]
+    },
+    {
+      "relation_id": "5867bf00e64c",
+      "finding_id": "292174941b72",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-F",
+        "branch-G"
+      ]
+    },
+    {
+      "relation_id": "7ce1b6cd2651",
+      "finding_id": "69c48732ec5e",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-E"
+      ]
+    },
+    {
+      "relation_id": "83742d83956c",
+      "finding_id": "4441d2a9212d",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-D"
+      ]
+    },
+    {
+      "relation_id": "a460e2d706e9",
+      "finding_id": "5fa558675d17",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-G"
+      ]
+    },
+    {
+      "relation_id": "be7386f7fb53",
+      "finding_id": "3e8194ff4e6f",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-F"
+      ]
+    },
+    {
+      "relation_id": "c0174f079c69",
+      "finding_id": "f83a87c5cf6e",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-G"
+      ]
+    },
+    {
+      "relation_id": "db0686c01b13",
+      "finding_id": "98e3172fce3d",
       "relation_type": "UNKNOWN",
       "participants": [
         "branch-A",
@@ -1202,12 +1166,48 @@
       ]
     },
     {
-      "relation_id": "eb974484276e",
-      "finding_id": "76c0a76a6b37",
+      "relation_id": "e1465249ead7",
+      "finding_id": "008307e6801e",
       "relation_type": "UNKNOWN",
       "participants": [
-        "branch-D",
-        "branch-F"
+        "branch-B",
+        "branch-E"
+      ]
+    },
+    {
+      "relation_id": "e1b599e1ce5c",
+      "finding_id": "1f2a0bf818d1",
+      "relation_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ]
+    },
+    {
+      "relation_id": "e28722f3e97c",
+      "finding_id": "87060812a966",
+      "relation_type": "SYNTHESIS_CANDIDATE",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ]
+    },
+    {
+      "relation_id": "eb7b0df64d9c",
+      "finding_id": "bd39be295abd",
+      "relation_type": "CROSSING",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ]
+    },
+    {
+      "relation_id": "f7bcc5432048",
+      "finding_id": "dc9c251c401b",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-E"
       ]
     }
   ],
@@ -1221,8 +1221,8 @@
     "findings_total": 24
   },
   "self_mutation": {
-    "engine_fingerprint_clean": "dedc6b933e958063",
-    "engine_fingerprint_after_force_FAIL": "0257cfbe9c8dc347",
+    "engine_fingerprint_clean": "353a54fc0323ab9a",
+    "engine_fingerprint_after_force_FAIL": "6f8ccf0ff9605337",
     "fingerprints_differ": true,
     "principle": "Свидетель сам может быть сломан — и это должно быть видно"
   },
@@ -1237,7 +1237,7 @@
     "principle": "Receipt ≠ truth (SCITT-inspired)"
   },
   "independent_checker": {
-    "checker_fingerprint": "23de34e77907175e",
+    "checker_fingerprint": "ca3ba5f3e3415ae3",
     "verdicts_count": 24,
     "first_verdict": {
       "valid_structure": true,
@@ -1255,25 +1255,25 @@
         "completeness of observation",
         "authorization to act"
       ],
-      "checker_fingerprint": "23de34e77907175e8bcd03f631bc54606a28b163ea2f0a4d2a707bf6a2ea47d6"
+      "checker_fingerprint": "ca3ba5f3e3415ae33ae6b990f2375bd64ffc00511fdca4e8f9871c65728c522c"
     },
     "principle": "Проверка без forced_gates исходного движка (лестница I1→I2)"
   },
   "quality_diversity_archive": {
     "diversity_count": 23,
     "by_type": {
-      "INCOMPATIBLE": 1,
       "UNKNOWN": 18,
       "MATCH": 1,
-      "CROSSING": 1,
+      "SYNTHESIS_CANDIDATE": 1,
+      "INCOMPATIBLE": 1,
       "CONTINUATION": 1,
-      "SYNTHESIS_CANDIDATE": 1
+      "CROSSING": 1
     },
     "principle": "Ничего не исключать — сохранять множество альтернатив"
   },
   "behavioral_attestation": {
-    "attestation_id": "c57add6beb9dc730",
-    "engine_fingerprint": "dedc6b933e958063",
+    "attestation_id": "47d82c755ab11af7",
+    "engine_fingerprint": "353a54fc0323ab9a",
     "findings_count": 24,
     "result_types": [
       "CONTINUATION",
@@ -1288,7 +1288,7 @@
   },
   "reproducibility_dossier": {
     "dossier_type": "DGF-NCG-Reproducibility-Dossier",
-    "dossier_hash": "b0ae4c8fa52a22ac",
+    "dossier_hash": "5db00f5bd49b364e",
     "findings_count": 24,
     "has_evidence_boundary": true,
     "round_trip_valid": true,
@@ -1341,7 +1341,7 @@
     "chain_ok": true,
     "chain_message": "chain intact",
     "verify_chain_preserved_from_v083": true,
-    "rebuttal_demonstration": "a96da21c33bb"
+    "rebuttal_demonstration": "423221988572"
   },
   "invariants": {
     "H_before_subset_H_after": true,

@@ -33,7 +33,7 @@ import random
 from datetime import datetime, timezone
 
 
-VERSION = "1.1.0-DGF-NCG-MERGE"
+VERSION = "1.1.1-DGF-NCG-MERGE"
 
 
 class ResultType(str, Enum):
