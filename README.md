@@ -1,37 +1,29 @@
-# НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine v0.9.3
+# НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine v1.1.0
 
 > Свидетель = сведёт. Не наблюдатель, не инспектор, не архивариус, не судья.
-> Тот, кто сводит ветвь с ветвью, отношение с отношением, историю с историей,
-> возникшее с тем, из чего оно возникло, распавшееся с тем, что сохранилось,
-> нереализованное с условиями, при которых оно может стать реализуемым.
 
-**DGF-NCG + HyperRelation + verify_chain** — мерж v0.8.3 (наш) и v0.9.2 (коллега GPT-6).
+**DGF-NCG v1.0.0 (коллега) + HyperRelation + verify_chain (наш v0.8.3) = v1.1.0 мерж.**
 Python 3.10+, только стандартная библиотека.
 
-## Что нового в v0.9.3 (относительно v0.8.3)
+## Что нового в v1.1.0 (относительно v0.9.3 merge)
 
-**От коллеги (v0.9.2 DGF-NCG = Detached Genealogical Findings with Non-Compensatory Gates):**
+**Добавлено из v1.0.0 коллеги (8 инкрементальных релизов v0.9.3-dgf → v1.0.0-dgf):**
 
-- **5 некомпенсируемых gates** (ни один score не компенсирует failed gate):
-  - `integrity` — нет внутренних противоречий constraints
-  - `possibility_coverage` — если ничего не найдено → UNKNOWN, не REFUTED (принцип v0.8.4)
-  - `causality_local` — Markov-blanket локализация (принцип v0.8.5)
-  - `complexity_consistency` — Kolmogorov proxy: очень сложная история + скудный evidence → FAIL
-  - `stability_lyapunov` — source immutability + order invariance + perturbation tolerance
-- **`GateResult` + `GateStatus`** enum: `PASS / FAIL / UNKNOWN / NOT_TESTED`
-- **`kolmogorov_proxy`** через zlib (complexity hint high/medium/low)
-- **`MutationLab`** класс (реализует v0.8.6):
-  - `mutate_drop_relation` / `mutate_flip_constraint` / `mutate_change_origin`
-  - `detect_sensitivity(original_branches, mutation_fn)`
-- **`Finding.all_mandatory_passed()`** — integration gate (некомпенсируемое правило)
-- **3 дополнительные LIMITATIONS** (честно о прокси-природе Kolmogorov/Lyapunov/Markov)
+- **Self-Mutation** (v0.9.3-dgf): `force_gate_status()` + `engine_fingerprint()`. Свидетель сам может быть сломан — и это должно быть видно.
+- **Detached Statement + Receipt** (v0.9.4-dgf): `Finding.to_detached_statement()` — SCITT-inspired. Receipt ≠ truth.
+- **IndependentChecker** (v0.9.4-dgf): `verify_statement()` + `verify_dossier()` без `forced_gates` исходного движка. Лестница I1→I2.
+- **Behavioral Attestation** (v0.9.6-dgf): `BehavioralAttestation` — runtime запись каждого прогона reconcile. Фиксирует поведение свидетеля, не истину findings.
+- **Integrity Narrative + Evidence Boundary** (v0.9.7-dgf): `Finding.integrity_narrative()` — что проверено / residual / evidence boundary.
+- **Reproducibility Dossier** (v0.9.8-dgf): `engine.export_reproducibility_dossier()` — полный переносимый пакет с `dossier_hash`.
+- **Dossier Round-Trip Verification** (v0.9.9-dgf): `IndependentChecker.verify_dossier(dossier)` — единый вердикт без исходного движка.
+- **Quality-Diversity Archive** (v1.0.0-dgf): `QualityDiversityArchive` — сохранение множества альтернатив (ничего не исключать).
 
-**Сохранено из v0.8.3 (коллега выбросил в v0.9.2 — мы вернули):**
+**Сохранено из нашего v0.8.3 (коллега выбросил — мы вернули):**
 
-- `HyperRelation` + `materialize_hyperrelations()` — гиперграф генеалогии становления
+- `HyperRelation` + `materialize_hyperrelations()` — гиперграф генеалогии
 - `AppendOnlyLedger.verify_chain()` — целостность журнала по детерминированному хешу
-- `genesis.py` CLI (`--out`, `--verify`, `--mutation-lab`)
-- `results/report.json` — полный отчёт со всеми gates, complexity, mutations
+- `genesis.py` CLI (`--out`, `--verify`, `--mutation-lab`, `--dossier`)
+- `results/report.json` с gates + complexity + mutations + dossier summary
 
 ## Главный инвариант
 
@@ -39,121 +31,53 @@ Python 3.10+, только стандартная библиотека.
 H_до ⊆ H_после
 ```
 
-Новые отношения добавляются. Старые истории не переписываются.
-Опровержение меняет статус утверждения, но не стирает факт его появления.
+Новые отношения добавляются. Старые истории не переписываются. `H_до ⊆ H_после`
+applies и к самой родословной: v0.1, v0.2, ..., v0.8.3, v0.9.2, v0.9.3, v0.9.3-dgf,
+v0.9.4-dgf, ..., v1.0.0-dgf, v1.0.0-final, v1.1.0 — все сохранены.
 
-## Архитектурный принцип (от коллеги)
+## Архитектурный принцип
 
 ```
-Порождение ≠ Наблюдение ≠ Подтверждение
+Порождение ≠ Наблюдение ≠ Подтверждение ≠ Регистрация
 Ни один score не компенсирует failed gate.
 ```
 
 ## Запуск
 
 ```bash
-python3 -m pytest -q tests/             # 27 тестов (12 v0.8.3 + 15 v0.9.2/v0.9.3)
-python3 genesis.py --out results        # демонстрационный прогон + отчёт
+python3 -m pytest -q tests/             # 29 тестов (19 colleague + 10 merge)
+python3 genesis.py --out results        # полный отчёт (gates + mutations + dossier)
 python3 genesis.py --verify             # целостность журнала, хешей, инвариантов
-python3 genesis.py --mutation-lab       # демонстрация MutationLab
+python3 genesis.py --mutation-lab       # MutationLab + Self-Mutation demo
+python3 genesis.py --dossier            # Reproducibility Dossier + Round-Trip
 ```
 
 ## Документация
 
-Полная документация в [`docs/`](docs/) — начало с [INDEX.md](docs/INDEX.md):
-
-| Документ | Что содержит |
-| -------- | ------------ |
-| [docs/INDEX.md](docs/INDEX.md) | Навигация по всей документации |
-| [docs/DOCTRINE.md](docs/DOCTRINE.md) | Принципы, инварианты, архитектурные обязательства (18 разделов) |
-| [docs/CATALOG.md](docs/CATALOG.md) | Полный каталог диалога (6 категорий, ~30 групп, ничего не сжато) |
-| [docs/GENEALOGY.md](docs/GENEALOGY.md) | Родословная v0.1 → v0.9.3 со ссылками на релизы и SHA-256 |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Дорожная карта v0.8.4 → v0.8.8 со статусами (v0.8.4/v0.8.5/v0.8.6 частично реализованы в v0.9.3) |
-| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Словарь терминов и математических обозначений |
-| [docs/dgf_ncg_v092_ref.py](docs/dgf_ncg_v092_ref.py) | Исходник v0.9.2 коллеги (для reference) |
-| [docs/test_dgf_ncg_v092_ref.py](docs/test_dgf_ncg_v092_ref.py) | Тесты v0.9.2 коллеги (для reference) |
-| [docs/README_v092_ref.md](docs/README_v092_ref.md) | README v0.9.2 коллеги |
+Полная документация в [`docs/`](docs/) — начало с [INDEX.md](docs/INDEX.md).
 
 ## Релизы (genealogy preserved)
 
-Все версии от v0.1 до v0.9.3 сохранены как [GitHub Releases](https://github.com/rtynbirf/nemoy-svidetel/releases)
-с оригинальными SHA-256. Принцип родословной: `H_до ⊆ H_после` applies и к самой
-родословной.
-
-## Архитектура
-
-Различаем **четыре** объекта:
-
-1. **`Branch`** — исходная история становления. `frozen=True`, неизменяема.
-2. **`Finding`** — результат анализа и его основание. Хеш детерминирован каноническим JSON. Содержит `gates` и `complexity`.
-3. **`GateResult`** — результат одного некомпенсируемого gate. `name / status / detail / evidence`.
-4. **`HyperRelation`** — отдельная гиперсвязь между участниками с сохранённым происхождением.
-
-```
-Истории ≠ Результаты сведения ≠ Гиперсвязи
-Порождение ≠ Наблюдение ≠ Подтверждение
-```
-
-Шесть результатов сведения (`ResultType`):
-- `MATCH` · `CONTINUATION` · `CROSSING` · `SYNTHESIS_CANDIDATE` · `INCOMPATIBLE` · `UNKNOWN`
-
-Пять некомпенсируемых gates (`MANDATORY_GATES`):
-- `integrity` · `possibility_coverage` · `causality_local` · `complexity_consistency` · `stability_lyapunov`
-
-`SYNTHESIS_CANDIDATE` никогда автоматически не превращается в доказанное целое.
-В `ResultType` нет `CERTIFIED` и нет `PROVEN_WHOLE`.
+18 релизов на [GitHub](https://github.com/rtynbirf/nemoy-svidetel/releases):
+v0.1, v0.1-genesis, v0.2-v0.7, v0.8.3 (наш), v0.9.2 (коллега), v0.9.3 (наш merge),
+v0.9.3-dgf → v1.0.0-dgf (8 инкрементальных коллеги), v1.0.0-final, **v1.1.0 (final merge)**.
 
 ## Демонстрационный прогон
 
 ```
-Genesis Engine v0.9.3-DGF-NCG report → results/report.json
-  branches:    7
-  findings:    24
-  hyperrels:   24
-  ledger:      42 events, chain ✓
-  gates:       83 PASS / 1 FAIL / 36 UNKNOWN / 0 NOT_TESTED
-  all-pass:    5/24 findings
-  mutations:   3/3 changed (witness is sensitive)
-  invariants:  H_до⊆H_после=True, non_compensatory=True, hyperrel_preserved=True
+Genesis Engine v1.1.0-DGF-NCG-MERGE report → results/report.json
+  branches:         7
+  findings:         24
+  hyperrels:        24
+  ledger:           72 events, chain ✓
+  gates:            83 PASS / 1 FAIL / 36 UNKNOWN
+  all-pass:         5/24
+  self-mutation:    fingerprints_differ=True
+  detached_stmts:   24
+  qd_archive:       diversity=23
+  dossier:          round_trip_valid=True
+  mutations:        2/2 changed
 ```
-
-7 синтетических ветвей покрывают все шесть типов результатов + демонстрацию
-опровержения + три мутации MutationLab.
-
-## PID0 / PID1
-
-- **PID1** — постоянный алгоритм интеграции. Один `fingerprint` во всех конфигурациях.
-- **PID0** — изменяющаяся конфигурация среды. Меняется материал, ограничения, контексты — меняется комбинаторика, но не алгоритм.
-
-## Что реализовано
-
-- 6 типов результатов сведения (v0.8.3)
-- 5 некомпенсируемых gates (v0.9.2)
-- `GateResult` + `GateStatus` enum (v0.9.2)
-- `kolmogorov_proxy` через zlib (v0.9.2)
-- `MutationLab` + 3 мутации + `detect_sensitivity` (v0.9.2)
-- `Finding.all_mandatory_passed()` (v0.9.2)
-- `HyperRelation` + `materialize_hyperrelations()` (v0.8.3, сохранено)
-- `AppendOnlyLedger.verify_chain()` (v0.8.3, сохранено)
-- `genesis.py` CLI (`--out`, `--verify`, `--mutation-lab`) (v0.8.3, расширено)
-- `results/report.json` с gates + complexity + mutations summary (v0.8.3, расширено)
-- Неизменяемые исходные ветви (`frozen=True`)
-- Детерминированные идентификаторы (canonical JSON + SHA-256)
-- Append-only журнал + опровержения без удаления
-- Контроль порядка входных данных
-- 27 тестов (12 v0.8.3 + 15 v0.9.2/v0.9.3 merged)
-
-## Что НЕ реализовано и НЕ подтверждено
-
-- Автоматический поиск всех возможных комбинаций без ограничения размера группы (>3 ветвей)
-- Полноценный причинный аудит через интервенции (`causality_local` — только Markov-blanket локализация)
-- Полноценный поиск нереализованных возможностей (`possibility_coverage` — только UNKNOWN, не REFUTED)
-- Независимое воспроизведение результатов другим механизмом
-- Проверка переносимости функций между разными PID0
-- Реальная независимость шести исследовательских перспектив (текущий уровень I1)
-- Аналитический Ляпунов (используется численный прокси по конечным возмущениям)
-- Точная колмогоровская сложность (используется zlib-прокси)
-- MutationLab пока мутирует данные, а не код самого свидетеля
 
 ## Принципиальные ограничения (в каждом Finding)
 
@@ -164,13 +88,15 @@ Genesis Engine v0.9.3-DGF-NCG report → results/report.json
 - Колмогоровский прокси — сжатие, а не точная K-сложность.
 - Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.
 - Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей.
+- Receipt не доказывает истинность содержания, полноту раскрытия, не является разрешением на действие.
 
 ## Родословная
 
-EMERGENT_CORE v0.1 → Nemoy Svidetel v0.1 → Genesis Engine v0.2 → v0.3 → v0.4 →
-v0.5 (история как материал) → v0.6 (генeалогия невозникшего) → v0.7 (контрпримерная
-проверка) → v0.8.3 (Branch Reconciliation Engine, наш) → **v0.9.2 (DGF-NCG, коллега)** →
-**v0.9.3 (мерж)**.
+EMERGENT_CORE v0.1 → v0.2 → v0.3 → v0.4 → v0.5 → v0.6 → v0.7 → v0.8.3 (наш) →
+v0.9.0-v0.9.2 (коллега, DGF-NCG начальный) → v0.9.3 (наш merge) →
+v0.9.3-dgf-v1.0.0-dgf (коллега, 8 инкрементальных: Self-Mutation, Detached
+Statement, IndependentChecker, Behavioral Attestation, Integrity Narrative,
+Reproducibility Dossier, Round-Trip) → **v1.1.0 (final merge: всё)**.
 
 ## Лицензия
 

@@ -426,3 +426,44 @@ PID1 может создать целое, которое свидетель н�
 
 Полная независимость (I2-I4) — это v0.8.7 Adversarial Validation, который ещё
 не реализован.
+
+
+---
+
+## v1.1.0 — обновлённый статус (final merge)
+
+**После v1.1.0 мерж:** все этапы v0.8.x либо реализованы, либо частично реализованы
+через конкретные механизмы. v0.8.7 Adversarial Validation — следующий полноценный рубеж.
+
+| Этап    | Назначение                | Статус         | Реализовано в v1.1.0 | Тесты |
+| ------- | ------------------------- | -------------- | ------------------- | ----- |
+| v0.8.1  | Evidence Boundary         | **реализован** | `Finding.integrity_narrative()`, explicit evidence_boundary в dossier | test_15 |
+| v0.8.2  | Integrity Auditor         | **реализован** | `_gate_integrity`, `_gate_stability_lyapunov` | test_13/14 |
+| v0.8.3  | Branch Reconciliation     | **реализован** | `DGFNCGEngine.reconcile()` + HyperRelation | test_01-12 |
+| v0.8.4  | Possibility Auditor       | **реализован** | `_gate_possibility_coverage` (UNKNOWN not REFUTED) | test_27 |
+| v0.8.5  | Causality Auditor         | **реализован** | `_gate_causality_local` (Markov-blanket) | test_13 |
+| v0.8.6  | Mutation Lab              | **реализован** | `MutationLab` класс + 3 мутации + `detect_sensitivity` | test_17-19 |
+| v0.8.7  | Adversarial Validation    | спланирован    | — (текущий уровень I1, нужен I2-I4) | — |
+| v0.8.8  | Genesis Integration Gate  | **реализован** | `Finding.all_mandatory_passed()` (некомпенсируемый) | test_14/26 |
+
+**Дополнительно (от коллеги, не в исходном roadmap):**
+
+| Механизм | Что делает | Реализовано в |
+| -------- | ---------- | ------------- |
+| Self-Mutation | `force_gate_status` + `engine_fingerprint`. Свидетель сам может быть сломан — видно. | v0.9.3-dgf → v1.1.0 |
+| Detached Statement + Receipt | SCITT-inspired. `to_detached_statement()`. Receipt ≠ truth. | v0.9.4-dgf → v1.1.0 |
+| IndependentChecker | `verify_statement`, `verify_dossier` без forced_gates. I1→I2. | v0.9.4-dgf → v1.1.0 |
+| Behavioral Attestation | runtime запись каждого reconcile. Не истина — поведение. | v0.9.6-dgf → v1.1.0 |
+| Integrity Narrative | residual + evidence boundary в каждом Finding. | v0.9.7-dgf → v1.1.0 |
+| Reproducibility Dossier | полный переносимый пакет с `dossier_hash`. | v0.9.8-dgf → v1.1.0 |
+| Dossier Round-Trip | `verify_dossier` без исходного движка. | v0.9.9-dgf → v1.1.0 |
+| Quality-Diversity Archive | сохранение множества альтернатив. | v1.0.0-dgf → v1.1.0 |
+
+### Что НЕ реализовано (следующий рубеж)
+
+- **v0.8.7 Adversarial Validation** — состязательная проверка независимым
+  исполнителем (другой LLM или отдельная организация). Лестница независимости
+  I1 → I2 → I3 → I4.
+- Мутации кода самого свидетеля (MutationLab пока мутирует данные, не код).
+- Полная причинная генеалогия (causality_local — только Markov-blanket локализация).
+- Реальная независимость шести исследовательских перспектив.

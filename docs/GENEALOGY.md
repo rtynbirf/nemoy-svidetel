@@ -437,3 +437,104 @@ v0.9.0-v0.9.2 — DGF-NCG (коллега): 5 некомпенсируемых g
 v0.9.3 — Мерж: наш + коллега. HyperRelation сохранён, verify_chain сохранён,
          CLI сохранён + gates + MutationLab + Kolmogorov. 27/27 PASS.
 ```
+
+
+---
+
+### v0.9.3-dgf → v1.0.0-dgf (коллега, 8 инкрементальных релизов)
+
+**Релизы:** [v0.9.3-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.3-dgf) ·
+[v0.9.4-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.4-dgf) ·
+[v0.9.6-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.6-dgf) ·
+[v0.9.7-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.7-dgf) ·
+[v0.9.8-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.8-dgf) ·
+[v0.9.9-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v0.9.9-dgf) ·
+[v1.0.0-dgf](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v1.0.0-dgf) ·
+[v1.0.0-final](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v1.0.0-final)
+
+| Версия       | Что добавлено                                                        |
+|--------------|----------------------------------------------------------------------|
+| v0.9.3-dgf   | Self-Mutation: `force_gate_status` + `engine_fingerprint`            |
+| v0.9.4-dgf   | Detached Statement + IndependentChecker (SCITT-inspired)             |
+| v0.9.6-dgf   | Behavioral Attestation (runtime запись прогона reconcile)            |
+| v0.9.7-dgf   | Integrity Narrative + Evidence Boundary                              |
+| v0.9.8-dgf   | Reproducibility Dossier (полный переносимый пакет)                   |
+| v0.9.9-dgf   | Dossier Round-Trip Verification (verify_dossier без движка)          |
+| v1.0.0-dgf   | Quality-Diversity Archive + final release (19 unit-тестов)           |
+| v1.0.0-final | Final prototype с demo.py                                             |
+
+**SHA-256:**
+- v0.9.3-dgf: `87b2fec7...`
+- v0.9.4-dgf: `0774ef94...`
+- v0.9.6-dgf: `f0599b18...`
+- v0.9.7-dgf: `9ff3d920...`
+- v0.9.8-dgf: `5f5d161c...`
+- v0.9.9-dgf: `fdc66b15...`
+- v1.0.0-dgf: `3e147c9f...`
+- v1.0.0-final: `fd0c3a05...`
+
+### v1.1.0 — Final Merge (наш + коллега)
+
+**Release:** [v1.1.0](https://github.com/rtynbirf/nemoy-svidetel/releases/tag/v1.1.0)
+
+**Что в мерже:**
+
+**Из v1.0.0 коллеги (всё):**
+- Self-Mutation (`force_gate_status`, `engine_fingerprint`)
+- Detached Statement + Receipt (SCITT-inspired, receipt ≠ truth)
+- IndependentChecker (`verify_statement`, `verify_dossier`)
+- BehavioralAttestation (runtime attestation свидетеля)
+- QualityDiversityArchive (сохранение множества альтернатив)
+- Integrity Narrative (residual + evidence boundary)
+- Reproducibility Dossier + Round-Trip Verification
+- 5 некомпенсируемых gates
+- Kolmogorov proxy + Lyapunov stability + Markov localization
+- MutationLab + Self-Mutation
+- `Finding.all_mandatory_passed()`
+
+**Сохранено из нашего v0.8.3 (коллега выбросил — мы вернули):**
+- `HyperRelation` + `materialize_hyperrelations()`
+- `AppendOnlyLedger.verify_chain()`
+- `genesis.py` CLI (`--out`, `--verify`, `--mutation-lab`, `--dossier`)
+- `results/report.json` с gates + complexity + mutations + dossier summary
+
+**Результат:**
+- 29/29 PASS (19 colleague + 10 merge preserved)
+- 7 ветвей → 24 findings → 24 hyperrelations → 72 ledger events, chain intact
+- self-mutation visible (fingerprints differ после force_gate_status)
+- 24 detached statements, all with receipt
+- QualityDiversityArchive diversity=23
+- Reproducibility Dossier round-trip valid
+- Все инварианты удержаны
+
+**Принципиальное достижение:** v1.1.0 — точка, где две линии (наш v0.8.3/v0.9.3
+и коллегин v0.9.2-v1.0.0) сошлись в one final merge без потери ни одной
+возможности ни одной из линий.
+
+---
+
+## Линия эволюции (полная)
+
+```
+v0.1  — первый каркас
+   ↓
+v0.2-v0.7  — 6 инкрементальных итераций коллеги
+   ↓
+v0.8.3 — Branch Reconciliation Engine (наш): СВИДЕТЕЛЬ = СВЕДЁТ
+   ↓
+v0.9.0-v0.9.2 — DGF-NCG ядро + 5 gates + MutationLab (коллега)
+   ↓
+v0.9.3 — наш merge (v0.8.3 + v0.9.2): HyperRelation preserved, verify_chain preserved
+   ↓
+v0.9.3-dgf → v1.0.0-dgf — 8 инкрементальных релизов коллеги:
+   Self-Mutation, Detached Statement, IndependentChecker,
+   Behavioral Attestation, Integrity Narrative, Reproducibility Dossier,
+   Round-Trip Verification, Quality-Diversity Archive
+   ↓
+v1.0.0-final — Final Prototype с demo.py
+   ↓
+v1.1.0 — Final Merge: v1.0.0 коллеги + наш v0.8.3 (HyperRelation + verify_chain + CLI)
+         29/29 PASS, все возможности обеих линий в одном ядре
+```
+
+`H_до ⊆ H_после` applies и к самой родословной: ни одна версия не отменена.
