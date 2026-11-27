@@ -1,0 +1,1089 @@
+{
+  "engine": {
+    "name": "НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine",
+    "version": "0.8.3",
+    "role": "свидетель = сведёт",
+    "principle": "H_до ⊆ H_после"
+  },
+  "generated_at": "2026-11-27T16:48:24Z",
+  "pid1_invariant": {
+    "description": "PID1 — постоянный алгоритм интеграции; PID0 — изменяющаяся конфигурация среды",
+    "pid1_fingerprint": "fixed-integrator-0.8.3",
+    "invariant_held": true
+  },
+  "input": {
+    "branches_count": 7,
+    "branches": [
+      {
+        "branch_id": "branch-A",
+        "context_id": "PID0-ALPHA",
+        "origin": "witness-alpha",
+        "parent_ids": [],
+        "elements_count": 1,
+        "relations_count": 1,
+        "capabilities_count": 1,
+        "constraints_count": 0,
+        "fingerprint": "ce11ba3463df"
+      },
+      {
+        "branch_id": "branch-B",
+        "context_id": "PID0-ALPHA",
+        "origin": "witness-beta",
+        "parent_ids": [],
+        "elements_count": 1,
+        "relations_count": 1,
+        "capabilities_count": 1,
+        "constraints_count": 0,
+        "fingerprint": "a80a9b4500e4"
+      },
+      {
+        "branch_id": "branch-C",
+        "context_id": "PID0-ALPHA",
+        "origin": "witness-gamma",
+        "parent_ids": [
+          "branch-A"
+        ],
+        "elements_count": 0,
+        "relations_count": 0,
+        "capabilities_count": 1,
+        "constraints_count": 0,
+        "fingerprint": "2f3049472b22"
+      },
+      {
+        "branch_id": "branch-D",
+        "context_id": "PID0-ALPHA",
+        "origin": "witness-delta",
+        "parent_ids": [],
+        "elements_count": 0,
+        "relations_count": 0,
+        "capabilities_count": 0,
+        "constraints_count": 1,
+        "fingerprint": "c068e9e1625e"
+      },
+      {
+        "branch_id": "branch-E",
+        "context_id": "PID0-ALPHA",
+        "origin": "witness-epsilon",
+        "parent_ids": [],
+        "elements_count": 0,
+        "relations_count": 0,
+        "capabilities_count": 0,
+        "constraints_count": 1,
+        "fingerprint": "151378ce0320"
+      },
+      {
+        "branch_id": "branch-F",
+        "context_id": "PID0-BETA",
+        "origin": "witness-zeta",
+        "parent_ids": [],
+        "elements_count": 1,
+        "relations_count": 0,
+        "capabilities_count": 0,
+        "constraints_count": 0,
+        "fingerprint": "07ab7ff50424"
+      },
+      {
+        "branch_id": "branch-G",
+        "context_id": "PID0-BETA",
+        "origin": "witness-eta",
+        "parent_ids": [],
+        "elements_count": 1,
+        "relations_count": 0,
+        "capabilities_count": 0,
+        "constraints_count": 0,
+        "fingerprint": "3736384b8ed8"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "0fd61a2174d0",
+      "result_type": "CROSSING",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "INDEPENDENT_ORIGINS_WITH_SHARED_STRUCTURE",
+      "evidence": [
+        "origin:witness-alpha",
+        "origin:witness-beta",
+        "shared_elements:1",
+        "shared_relations:1"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "21808e955f45",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "29ad194cacd1",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "3c3441792604",
+      "result_type": "CONTINUATION",
+      "participants": [
+        "branch-A",
+        "branch-C"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "EXPLICIT_PARENT_REFERENCE",
+      "evidence": [
+        "child:branch-C",
+        "parent:branch-A"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "3f3e300114be",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "50a85b1c78d3",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "53cc25e73699",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-D"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "5425acf05835",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-D"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "58c212cb0322",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-E"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "653a4ee94452",
+      "result_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "SHARED_RELATIONS",
+      "evidence": [
+        "relation:('x', 'transfers', 'y')"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "70b3168e8903",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-E"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "7bbeaac39c2c",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-C"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "8eebd712d51f",
+      "result_type": "INCOMPATIBLE",
+      "participants": [
+        "branch-D",
+        "branch-E"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "CONSTRAINT_CONFLICT",
+      "evidence": [
+        "conflicting_constraint:temperature"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "8f4a78945ee7",
+      "result_type": "SYNTHESIS_CANDIDATE",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "SHARED_RESOURCE_AND_COMPLEMENTARY_CAPABILITIES",
+      "evidence": [
+        "capability:capture",
+        "capability:transform",
+        "shared_element:r1"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "907bb51d5a15",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-F",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "9735798ef219",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "98f64b9b8117",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "9d44fda0e159",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "b5998aa58e8d",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "ba853dea3316",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-E"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "c1fbef373831",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-F"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "e39be4515d1d",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-D"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "fb98865dc28c",
+      "result_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ],
+      "basis": "SHARED_TYPED_ELEMENTS",
+      "evidence": [
+        "element:r1:type:resource"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    },
+    {
+      "finding_id": "ff017fe92df4",
+      "result_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-G"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ],
+      "basis": "NO_SUPPORTED_RELATION_FOUND",
+      "evidence": [
+        "available_data_did_not_establish_a_relation"
+      ],
+      "limitations": [
+        "Правила эвристические и ограничены заданной моделью данных.",
+        "Сходство не доказывает общего происхождения.",
+        "Временная последовательность сама по себе не доказывает причинность.",
+        "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+      ],
+      "engine_version": "0.8.3"
+    }
+  ],
+  "hyperrelations": [
+    {
+      "relation_id": "00bfc92ee52d",
+      "finding_id": "9d44fda0e159",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-F"
+      ],
+      "provenance": [
+        "transcript:gamma",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "0bb611a25e61",
+      "finding_id": "fb98865dc28c",
+      "relation_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "provenance": [
+        "experiment:001",
+        "experiment:002",
+        "transcript:alpha",
+        "transcript:beta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "171dcab492a7",
+      "finding_id": "ff017fe92df4",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:eta",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "1a0780cbad02",
+      "finding_id": "58c212cb0322",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-E"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:epsilon"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "27824c1b9ad0",
+      "finding_id": "98f64b9b8117",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "27c64d02af5e",
+      "finding_id": "b5998aa58e8d",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-F"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "28c411fbc763",
+      "finding_id": "907bb51d5a15",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-F",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:eta",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "352e7a32343b",
+      "finding_id": "53cc25e73699",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-D"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:delta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "399c52f23086",
+      "finding_id": "70b3168e8903",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-E"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:epsilon"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "55f816ba645d",
+      "finding_id": "e39be4515d1d",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-D"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:delta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "666fc11290a8",
+      "finding_id": "ba853dea3316",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-E"
+      ],
+      "provenance": [
+        "transcript:epsilon",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "6dbd91e13f22",
+      "finding_id": "3f3e300114be",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-D",
+        "branch-F"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "7c2a5c8cfba5",
+      "finding_id": "50a85b1c78d3",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-A",
+        "branch-G"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "7e9cee9c38b4",
+      "finding_id": "653a4ee94452",
+      "relation_type": "MATCH",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "provenance": [
+        "experiment:001",
+        "experiment:002",
+        "transcript:alpha",
+        "transcript:beta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "8daaafa5a688",
+      "finding_id": "21808e955f45",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-G"
+      ],
+      "provenance": [
+        "transcript:epsilon",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "9194784a27ad",
+      "finding_id": "29ad194cacd1",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-G"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:eta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "91ab5af880c7",
+      "finding_id": "0fd61a2174d0",
+      "relation_type": "CROSSING",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "provenance": [
+        "experiment:001",
+        "experiment:002",
+        "transcript:alpha",
+        "transcript:beta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "9641d85c6de0",
+      "finding_id": "c1fbef373831",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-F"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "a5fb280a57c7",
+      "finding_id": "9735798ef219",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-E",
+        "branch-F"
+      ],
+      "provenance": [
+        "transcript:epsilon",
+        "transcript:zeta"
+      ],
+      "contexts": [
+        "PID0-ALPHA",
+        "PID0-BETA"
+      ]
+    },
+    {
+      "relation_id": "b9c697a3f408",
+      "finding_id": "7bbeaac39c2c",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-B",
+        "branch-C"
+      ],
+      "provenance": [
+        "experiment:002",
+        "transcript:beta",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "dc6fb9c7558f",
+      "finding_id": "8f4a78945ee7",
+      "relation_type": "SYNTHESIS_CANDIDATE",
+      "participants": [
+        "branch-A",
+        "branch-B"
+      ],
+      "provenance": [
+        "experiment:001",
+        "experiment:002",
+        "transcript:alpha",
+        "transcript:beta"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "e5f4f98b3fbf",
+      "finding_id": "3c3441792604",
+      "relation_type": "CONTINUATION",
+      "participants": [
+        "branch-A",
+        "branch-C"
+      ],
+      "provenance": [
+        "experiment:001",
+        "transcript:alpha",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "e7b71acfeaf8",
+      "finding_id": "8eebd712d51f",
+      "relation_type": "INCOMPATIBLE",
+      "participants": [
+        "branch-D",
+        "branch-E"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:epsilon"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    },
+    {
+      "relation_id": "f373a5690338",
+      "finding_id": "5425acf05835",
+      "relation_type": "UNKNOWN",
+      "participants": [
+        "branch-C",
+        "branch-D"
+      ],
+      "provenance": [
+        "transcript:delta",
+        "transcript:gamma"
+      ],
+      "contexts": [
+        "PID0-ALPHA"
+      ]
+    }
+  ],
+  "ledger": {
+    "events_count": 25,
+    "chain_ok": true,
+    "chain_message": "chain intact",
+    "last_event_type": "REBUTTAL",
+    "rebuttal_demonstration": {
+      "rebuted_finding_id": "653a4ee94452",
+      "rebuttal_event_id": "22714815443c",
+      "note": "Опровержение добавляет новое событие, не удаляя прежнее заключение"
+    }
+  },
+  "invariants": {
+    "H_before_subset_H_after": true,
+    "branches_immutable": true,
+    "ledger_chain_intact": true,
+    "synthesis_candidate_not_certified": true
+  },
+  "limitations": [
+    "Правила эвристические и ограничены заданной моделью данных.",
+    "Сходство не доказывает общего происхождения.",
+    "Временная последовательность сама по себе не доказывает причинность.",
+    "SYNTHESIS_CANDIDATE не является подтверждением целостности."
+  ],
+  "what_is_not_proven": [
+    "Автоматический поиск всех возможных комбинаций без ограничения размера группы",
+    "Причинный аудит через интервенции и контрольные сценарии",
+    "Полноценный поиск нереализованных возможностей",
+    "Независимое воспроизведение результатов другим механизмом",
+    "Проверка переносимости функций между разными PID0",
+    "Реальная независимость шести исследовательских перспектив"
+  ]
+}
