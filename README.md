@@ -4,6 +4,14 @@
 
 </div>
 
+<!--ФОРЖ:МУЗА:НАЧАЛО-->
+<div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/rtynbirf/nemoy-svidetel@main/repo-muse.svg" width="100%" alt="Муза nemoy-svidetel: мастерская КУЗНЯ ПОЛИМАТ, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
+  <br/>
+  <img src="https://cdn.jsdelivr.net/gh/rtynbirf/nemoy-svidetel@main/forge-divider.svg" width="62%" alt="делитель мастерской КУЗНЯ ПОЛИМАТ" />
+</div>
+<!--ФОРЖ:МУЗА:КОНЕЦ-->
+
 <!--ФОРЖ:ПАСПОРТ:НАЧАЛО-->
 <div align="center">
   <img src="revo-page.svg" width="100%" alt="РЕВО-паспорт страницы nemoy-svidetel в каноне ORNAMENTAL MYTHO-REALISM: орнаментальная решётка, медальон-миф, строение файлов, лексикон — по фактическому контенту" />
@@ -11,8 +19,20 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 30 | 5 | 24 | 2026-11-28 | 0 |
+| 30 | 5 | 1 | 2026-11-28 | 21 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
+# nemoy-svidetel
+
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/rtynbirf/nemoy-svidetel@main/.github/social-preview.png" alt="nemoy-svidetel" width="100%"></p>
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/nemoy-svidetel"><img src="banner.png" width="100%" alt="nemoy-svidetel — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+
 
 # НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine v1.1.1
 
@@ -164,3 +184,5 @@ Reproducibility Dossier, Round-Trip) → v1.1.0 (final merge: всё) →
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
+
+<!--ФОРЖ:ПОДВАЛ-->
