@@ -40,17 +40,34 @@ class IntegrationEvidenceLedgerTests(unittest.TestCase):
             first = append_record(sample_record(), path)
             second = append_record(sample_record(), path)
             self.assertEqual((first["seq"], second["seq"]), (1, 2))
+            self.assertEqual(len(first["record_hash"]), 12)
+            self.assertEqual(len(second["record_hash"]), 12)
             self.assertEqual(verify_ledger(path), (True, 2, "chain intact (2 records)"))
 
     def test_tampering_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "INTEGRATION_EVIDENCE.jsonl"
             append_record(sample_record(), path)
-            raw = path.read_text(encoding="utf-8")
-            path.write_text(raw.replace('"status":"PASS"', '"status":"FAIL"', 1), encoding="utf-8")
+            append_record(sample_record(), path)
+            rows = path.read_text(encoding="utf-8").splitlines()
+            rows[1] = rows[1].replace('"status":"PASS"', '"status":"FAIL"', 1)
+            path.write_text("\\n".join(rows) + "\\n", encoding="utf-8")
             ok, row, message = verify_ledger(path)
             self.assertFalse(ok)
-            self.assertEqual(row, 1)
+            self.assertEqual(row, 2)
+            self.assertIn("record_hash mismatch", message)
+
+    def test_tampering_with_previous_record_breaks_next_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "INTEGRATION_EVIDENCE.jsonl"
+            append_record(sample_record(), path)
+            append_record(sample_record(), path)
+            rows = path.read_text(encoding="utf-8").splitlines()
+            rows[0] = rows[0].replace('"status":"PASS"', '"status":"FAIL"', 1)
+            path.write_text("\\n".join(rows) + "\\n", encoding="utf-8")
+            ok, row, message = verify_ledger(path)
+            self.assertFalse(ok)
+            self.assertEqual(row, 2)
             self.assertIn("prev_hash mismatch", message)
 
     def test_invalid_commit_sha_is_rejected(self):
