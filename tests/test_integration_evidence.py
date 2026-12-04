@@ -51,20 +51,35 @@ class IntegrationEvidenceLedgerTests(unittest.TestCase):
             append_record(sample_record(), path)
             rows = path.read_text(encoding="utf-8").splitlines()
             rows[1] = rows[1].replace('"status":"PASS"', '"status":"FAIL"', 1)
-            path.write_text("\\n".join(rows) + "\\n", encoding="utf-8")
+            path.write_text("\n".join(rows) + "\n", encoding="utf-8")
             ok, row, message = verify_ledger(path)
             self.assertFalse(ok)
             self.assertEqual(row, 2)
             self.assertIn("record_hash mismatch", message)
 
-    def test_tampering_with_previous_record_breaks_next_link(self):
+    def test_tampering_with_previous_record_is_detected_by_self_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "INTEGRATION_EVIDENCE.jsonl"
             append_record(sample_record(), path)
             append_record(sample_record(), path)
             rows = path.read_text(encoding="utf-8").splitlines()
             rows[0] = rows[0].replace('"status":"PASS"', '"status":"FAIL"', 1)
-            path.write_text("\\n".join(rows) + "\\n", encoding="utf-8")
+            path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+            ok, row, message = verify_ledger(path)
+            self.assertFalse(ok)
+            self.assertEqual(row, 1)
+            self.assertIn("record_hash mismatch", message)
+
+    def test_tampering_with_next_prev_hash_breaks_chain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "INTEGRATION_EVIDENCE.jsonl"
+            append_record(sample_record(), path)
+            append_record(sample_record(), path)
+            rows = path.read_text(encoding="utf-8").splitlines()
+            second = json.loads(rows[1])
+            second["prev_hash"] = "000000000000"
+            rows[1] = json.dumps(second, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            path.write_text("\n".join(rows) + "\n", encoding="utf-8")
             ok, row, message = verify_ledger(path)
             self.assertFalse(ok)
             self.assertEqual(row, 2)
