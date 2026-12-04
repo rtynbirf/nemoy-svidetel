@@ -32,6 +32,12 @@ def line_hash(raw: str) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
 
 
+def record_hash(record: dict[str, Any]) -> str:
+    body = dict(record)
+    body.pop("record_hash", None)
+    return line_hash(canonical(body))
+
+
 def validate_record(record: dict[str, Any]) -> list[str]:
     errors = []
     required = {
@@ -82,6 +88,8 @@ def validate_record(record: dict[str, Any]) -> list[str]:
         errors.append("limitations must be a list")
     if not isinstance(record.get("prev_hash"), str) or len(record.get("prev_hash", "")) != 12:
         errors.append("prev_hash must be a 12-character chain hash")
+    if "record_hash" in record and (not isinstance(record["record_hash"], str) or len(record["record_hash"]) != 12):
+        errors.append("record_hash, when present, must be a 12-character self hash")
     return errors
 
 
@@ -116,7 +124,9 @@ def verify_ledger(path: Path = LEDGER_PATH) -> tuple[bool, int, str]:
                 return False, index, f"row {index}: sequence mismatch"
             if record["prev_hash"] != previous:
                 return False, index, f"row {index}: prev_hash mismatch (expected {previous})"
-            previous = line_hash(canonical(record))
+            if "record_hash" in record and record["record_hash"] != record_hash(record):
+                return False, index, f"row {index}: record_hash mismatch"
+            previous = record.get("record_hash") or record_hash(record)
         return True, len(records), f"chain intact ({len(records)} records)"
     except (OSError, EvidenceLedgerError) as exc:
         return False, 0, str(exc)
@@ -129,7 +139,8 @@ def append_record(record: dict[str, Any], path: Path = LEDGER_PATH) -> dict[str,
     item = dict(record)
     item["seq"] = count + 1
     existing = read_records(path)
-    item["prev_hash"] = line_hash(ANCHOR) if not existing else line_hash(canonical(existing[-1]))
+    item["prev_hash"] = line_hash(ANCHOR) if not existing else (existing[-1].get("record_hash") or record_hash(existing[-1]))
+    item["record_hash"] = record_hash(item)
     errors = validate_record(item)
     if errors:
         raise EvidenceLedgerError("invalid record: " + "; ".join(errors))
