@@ -224,6 +224,46 @@ class TestMetamorphicRelations(unittest.TestCase):
 
     # ---- MR6: Branch immutability under witness ----
 
+    def test_mr5b_statement_recalc_is_not_independent_confirmation(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        engine = DGFNCGEngine(seed=43)
+        findings = engine.reconcile(branches)
+        bundle = findings[0].to_detached_statement()
+
+        checker = IndependentChecker()
+        verdict = checker.verify_statement(bundle, original_branches=branches)
+        self.assertTrue(verdict["integrity_pass"])
+        self.assertFalse(verdict["independent_pass"])
+        self.assertEqual(verdict["independence_level"], "I1_PROCEDURAL_ONLY")
+        self.assertEqual(
+            verdict["same_implementation_recalc"]["independence"],
+            "SAME_IMPLEMENTATION_FRESH_INSTANCE",
+        )
+        self.assertEqual(verdict["semantic_truth"], "NOT_ASSESSED")
+
+    def test_mr5c_dossier_tampering_fails_integrity(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        engine = DGFNCGEngine(seed=44)
+        engine.reconcile(branches)
+        dossier = engine.export_reproducibility_dossier(branches)
+        checker = IndependentChecker()
+
+        tampered_statement = copy.deepcopy(dossier)
+        bundle = tampered_statement["statements"][0]["bundle"]
+        bundle["statement"]["result_type"] = "TAMPERED"
+        verdict = checker.verify_dossier(tampered_statement)
+        self.assertFalse(verdict["valid"])
+        self.assertFalse(verdict["hash_ok_all_statements"])
+        self.assertTrue(verdict["dossier_hash_ok"])
+
+        tampered_seal = copy.deepcopy(dossier)
+        tampered_seal["dossier_hash"] = "0" * 64
+        verdict = checker.verify_dossier(tampered_seal)
+        self.assertFalse(verdict["valid"])
+        self.assertFalse(verdict["dossier_hash_ok"])
+
     def test_mr6_branches_immutable(self):
         """MR6: Branches не должны мутировать после reconcile."""
         states = make_test_states()
