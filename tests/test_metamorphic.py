@@ -205,19 +205,22 @@ class TestMetamorphicRelations(unittest.TestCase):
 
     # ---- MR5: IndependentChecker round-trip — dossier verifiable without source engine ----
 
-    def test_mr5_dossier_round_trip(self):
-        """MR5: Reproducibility Dossier должен быть верифицируем через
-        IndependentChecker без исходного движка."""
+    def test_mr5_dossier_round_trip_is_integrity_only(self):
+        """MR5: Dossier shape/hash can be checked without the source engine;
+        this does not establish an independent implementation or semantic truth."""
         states = make_test_states()
         branches = nemoy_witness.branches_from_states(states)
         engine = DGFNCGEngine(seed=42)
-        findings = engine.reconcile(branches)
+        engine.reconcile(branches)
         dossier = engine.export_reproducibility_dossier(branches)
 
         checker = IndependentChecker()
         verdict = checker.verify_dossier(dossier)
         self.assertTrue(verdict.get("valid") or verdict.get("hash_ok_all_statements"),
-            "MR5 violated: dossier should be verifiable by IndependentChecker")
+            "MR5 violated: dossier structural/hash check should complete")
+        self.assertTrue(verdict["integrity_only"])
+        self.assertEqual(verdict["independence_level"], "I1_PROCEDURAL_ONLY")
+        self.assertEqual(verdict["semantic_truth"], "NOT_ASSESSED")
 
     # ---- MR6: Branch immutability under witness ----
 
