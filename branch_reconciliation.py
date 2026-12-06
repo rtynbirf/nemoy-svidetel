@@ -260,9 +260,10 @@ def estimate_effective_independence(
     for witness_id, raw_vector in error_vectors.items():
         if not witness_id:
             raise ValueError("witness IDs must be non-empty")
-        vector = tuple(int(value) for value in raw_vector)
-        if any(value not in (0, 1) for value in vector):
+        raw_values = tuple(raw_vector)
+        if any(value not in (0, 1, False, True) for value in raw_values):
             raise ValueError("error vectors must contain only binary 0/1 values")
+        vector = tuple(int(value) for value in raw_values)
         vectors[witness_id] = vector
 
     lengths = {len(vector) for vector in vectors.values()}
