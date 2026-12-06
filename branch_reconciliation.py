@@ -1115,8 +1115,10 @@ class IndependentChecker:
 
     def verify_dossier(self, dossier: dict) -> dict:
         """
-        Round-trip verification of a full Reproducibility Dossier.
-        Не требует исходного движка и не видит его forced_gates.
+        Round-trip validation of dossier shape and recorded hashes.
+        Не требует исходного движка и не видит его forced_gates. This is I1
+        procedural/integrity validation, not an independent implementation or
+        a semantic truth verdict.
         """
         if dossier.get("dossier_type") != "DGF-NCG-Reproducibility-Dossier":
             return {"valid": False, "reason": "wrong dossier_type"}
@@ -1165,7 +1167,10 @@ class IndependentChecker:
             "engine_fingerprint_recorded": dossier.get("engine_fingerprint"),
             "checker_fingerprint_now": self.checker_fingerprint(),
             "evidence_boundary_respected": "forced_gates" not in str(dossier).lower() or "does not transfer internal forced" in str(dossier.get("evidence_boundary", "")),
-            "note": "Round-trip checks structural integrity of the dossier; does not re-decide truth of findings",
+            "integrity_only": True,
+            "independence_level": "I1_PROCEDURAL_ONLY",
+            "semantic_truth": "NOT_ASSESSED",
+            "note": "Round-trip checks structural/hash integrity of the dossier; it uses this project's checker implementation and does not establish independent implementation, independent error origin, or truth of findings",
         }
 
     def verify_statement(self, statement: dict, original_branches: list[Branch] | None = None) -> dict:
