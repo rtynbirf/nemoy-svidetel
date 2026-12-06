@@ -673,7 +673,10 @@ class DGFNCGEngine:
                 "integrity_narrative": f.integrity_narrative(),
                 "independent_verdict": {
                     "hash_ok": verdict.get("hash_ok"),
+                    "integrity_pass": verdict.get("integrity_pass"),
                     "independent_pass": verdict.get("independent_pass"),
+                    "independence_level": verdict.get("independence_level"),
+                    "semantic_truth": verdict.get("semantic_truth"),
                     "receipt_present": verdict.get("receipt_present"),
                 },
             })
