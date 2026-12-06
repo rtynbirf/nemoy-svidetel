@@ -1156,21 +1156,33 @@ class IndependentChecker:
                 if "receipt" not in bundle:
                     all_receipt = False
 
-        # dossier_hash consistency (best-effort)
-        expected_ids = [ (s.get("bundle") or {}).get("statement", s.get("bundle") or {}).get("finding_id") 
-                         for s in statements ]
-        # simpler: just report
+        # Recompute the dossier seal from the ordered statement IDs.
+        expected_ids = []
+        for item in statements:
+            bundle = item.get("bundle") or {}
+            stmt = bundle.get("statement", bundle)
+            expected_ids.append(stmt.get("finding_id"))
+        expected_dossier_hash = canonical_hash({
+            "version": dossier.get("version"),
+            "engine_fp": dossier.get("engine_fingerprint"),
+            "finding_ids": expected_ids,
+        })
+        dossier_hash_ok = expected_dossier_hash == dossier.get("dossier_hash")
+        integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok
         return {
-            "valid": True,
+            "valid": integrity_ok,
+            "structure_valid": True,
+            "integrity_only": True,
             "hash_ok_all_statements": all_hash_ok,
+            "dossier_hash_ok": dossier_hash_ok,
+            "integrity_pass": integrity_ok,
             "receipts_present": all_receipt,
             "findings_count": len(statements),
+            "independence_level": "I1_PROCEDURAL_ONLY",
+            "semantic_truth": "NOT_ASSESSED",
             "engine_fingerprint_recorded": dossier.get("engine_fingerprint"),
             "checker_fingerprint_now": self.checker_fingerprint(),
             "evidence_boundary_respected": "forced_gates" not in str(dossier).lower() or "does not transfer internal forced" in str(dossier.get("evidence_boundary", "")),
-            "integrity_only": True,
-            "independence_level": "I1_PROCEDURAL_ONLY",
-            "semantic_truth": "NOT_ASSESSED",
             "note": "Round-trip checks structural/hash integrity of the dossier; it uses this project's checker implementation and does not establish independent implementation, independent error origin, or truth of findings",
         }
 
