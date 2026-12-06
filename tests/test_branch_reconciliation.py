@@ -310,6 +310,27 @@ class TestPresenceAndErrorLineage(unittest.TestCase):
         self.assertEqual(result["status"], "ESTIMATED")
         self.assertAlmostEqual(result["n_eff"], 3.0, places=8)
 
+    def test_unequal_marginal_error_variances_use_covariance_estimator(self):
+        # Both witnesses have non-zero variance but different error rates:
+        # p(A)=1/3, p(B)=1/2. Their centered error vectors are orthogonal.
+        result = estimate_effective_independence(
+            {
+                "judge-a": (1, 1, 0, 0, 0, 0),
+                "judge-b": (1, 0, 1, 0, 1, 0),
+            },
+            calibration_ref="calibration://unequal-marginals",
+            calibration_sha256="9" * 64,
+            error_definition="binary error after independent human adjudication",
+            min_cases=6,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertAlmostEqual(result["n_eff"], 2.0, places=8)
+        self.assertIn("covariances", result)
+        self.assertNotEqual(
+            result["marginal_error_variances"]["judge-a"],
+            result["marginal_error_variances"]["judge-b"],
+        )
+
     def test_common_checkpoint_is_exposed_but_not_used_as_fake_correlation(self):
         vectors = {
             "judge-a": (0, 0, 0, 0, 1, 1, 1, 1),
