@@ -1170,8 +1170,11 @@ class IndependentChecker:
 
     def verify_statement(self, statement: dict, original_branches: list[Branch] | None = None) -> dict:
         """
-        Возвращает вердикт по statement.
-        Если переданы original_branches — дополнительно пересчитывает на чистом движке.
+        Проверяет структуру и целостность detached statement.
+
+        При original_branches выполняет повторный расчёт чистым экземпляром
+        того же DGFNCGEngine. Это полезная процедурная сверка, но не независимая
+        реализация и не независимое подтверждение содержания/истины.
         """
         # Support both old flat and new {statement, receipt} format
         if "statement" in statement and "receipt" in statement:
@@ -1182,9 +1185,16 @@ class IndependentChecker:
         required = {"finding_id", "result_type", "participants", "gates", "statement_hash", "all_mandatory_passed"}
         missing = required - set(statement.keys())
         if missing:
-            return {"valid_structure": False, "reason": f"missing fields: {missing}", "independent_pass": False}
+            return {
+                "valid_structure": False,
+                "reason": f"missing fields: {missing}",
+                "integrity_pass": False,
+                "independent_pass": False,
+                "independence_level": "I1_PROCEDURAL_ONLY",
+                "semantic_truth": "NOT_ASSESSED",
+            }
 
-        # Проверка собственного хеша statement
+        # This verifies the detached payload's own hash, not the truth of its claims.
         recomputed = canonical_hash({
             "finding_id": statement["finding_id"],
             "result_type": statement["result_type"],
@@ -1197,22 +1207,33 @@ class IndependentChecker:
                        if g.get("name") in {"integrity", "possibility_coverage", "causality_local",
                                             "complexity_consistency", "stability_lyapunov"})
 
-        independent_recalc = None
+        same_implementation_recalc = None
         if original_branches is not None:
             recalc = self.clean_engine.reconcile(original_branches)
             matching = [f for f in recalc if f.finding_id == statement["finding_id"]]
-            independent_recalc = {
+            same_implementation_recalc = {
                 "found_same_id": len(matching) > 0,
                 "clean_mandatory_passed": any(f.all_mandatory_passed() for f in matching) if matching else False,
+                "checker_implementation": "DGFNCGEngine",
+                "independence": "SAME_IMPLEMENTATION_FRESH_INSTANCE",
             }
 
         return {
             "valid_structure": True,
             "hash_ok": hash_ok,
+            "integrity_pass": hash_ok,
             "gates_claim_all_pass": gates_ok,
             "statement_claims_mandatory_passed": statement.get("all_mandatory_passed"),
-            "independent_recalc": independent_recalc,
-            "independent_pass": hash_ok and (independent_recalc is None or independent_recalc.get("found_same_id")),
+            "independent_recalc": same_implementation_recalc,  # legacy key; see independence label
+            "same_implementation_recalc": same_implementation_recalc,
+            "independent_pass": False,
+            "independence_level": "I1_PROCEDURAL_ONLY",
+            "independence_note": (
+                "Hash/shape validation and optional fresh-instance recalculation "
+                "use this project's own implementation. They do not establish "
+                "independent implementation, independent error origin, or semantic truth."
+            ),
+            "semantic_truth": "NOT_ASSESSED",
             "receipt_present": receipt is not None,
             "receipt_claims_no_truth": receipt.get("does_not_claim") if receipt else None,
             "checker_fingerprint": self.checker_fingerprint(),
