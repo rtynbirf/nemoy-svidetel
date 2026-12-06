@@ -24,6 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict, field
 from enum import Enum
 from itertools import combinations
+import math
 from typing import Iterable, Any
 import hashlib
 import json
@@ -128,6 +129,253 @@ class Branch:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def audit_branch_lineage(branches: Iterable[Branch]) -> dict[str, Any]:
+    """Inspect parent/provenance relations without turning gaps into absence.
+
+    This checks the recorded graph only. It cannot prove that provenance is
+    complete, that two roots are truly independent, or that a Finding is true.
+    Unknown parent IDs remain explicit unresolved references.
+    """
+    items = list(branches)
+    ids = [branch.branch_id for branch in items]
+    duplicate_ids = sorted({item for item in ids if ids.count(item) > 1})
+    by_id = {branch.branch_id: branch for branch in items}
+    graph = {branch.branch_id: tuple(branch.parent_ids) for branch in items}
+
+    state: dict[str, int] = {}
+    stack: list[str] = []
+    cycles: list[list[str]] = []
+    unresolved: set[str] = set()
+
+    def visit(node: str) -> None:
+        state[node] = 1
+        stack.append(node)
+        for parent_id in graph.get(node, ()):
+            if parent_id not in graph:
+                unresolved.add(parent_id)
+                continue
+            parent_state = state.get(parent_id, 0)
+            if parent_state == 0:
+                visit(parent_id)
+            elif parent_state == 1:
+                start = stack.index(parent_id)
+                cycle = stack[start:] + [parent_id]
+                if cycle not in cycles:
+                    cycles.append(cycle)
+        stack.pop()
+        state[node] = 2
+
+    for branch_id in sorted(graph):
+        if state.get(branch_id, 0) == 0:
+            visit(branch_id)
+
+    ancestors: dict[str, set[str]] = {}
+    for branch_id in graph:
+        found: set[str] = set()
+        todo = list(graph[branch_id])
+        while todo:
+            parent_id = todo.pop()
+            if parent_id not in graph or parent_id in found:
+                continue
+            found.add(parent_id)
+            todo.extend(graph[parent_id])
+        ancestors[branch_id] = found
+
+    shared_dependencies = []
+    for left, right in combinations(sorted(by_id), 2):
+        common_ancestors = sorted(ancestors[left] & ancestors[right])
+        common_provenance = sorted(
+            set(by_id[left].provenance) & set(by_id[right].provenance)
+        )
+        if common_ancestors or common_provenance:
+            shared_dependencies.append({
+                "left": left,
+                "right": right,
+                "shared_ancestors": common_ancestors,
+                "shared_provenance_atoms": common_provenance,
+            })
+
+    if duplicate_ids or cycles:
+        status = "FAIL"
+    elif unresolved:
+        status = "UNKNOWN"
+    else:
+        status = "PASS"
+
+    return {
+        "status": status,
+        "acyclic": not cycles,
+        "duplicate_branch_ids": duplicate_ids,
+        "cycles": cycles,
+        "unresolved_parent_ids": sorted(unresolved),
+        "shared_dependencies": shared_dependencies,
+        "independence_status": "UNKNOWN",
+        "independence_note": (
+            "Recorded ancestry/provenance overlap is reported; absence of overlap "
+            "does not prove independent origin or independent error."
+        ),
+        "semantic_truth": "NOT_ASSESSED",
+    }
+
+
+def estimate_effective_independence(
+    error_vectors: dict[str, Iterable[int | bool]],
+    *,
+    calibration_ref: str,
+    calibration_sha256: str,
+    error_definition: str,
+    min_cases: int,
+    lineage_metadata: dict[str, dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Estimate effective witness count from calibrated binary error vectors.
+
+    The estimand is the effective number of equally precise independent
+    witnesses for the unweighted mean error rate. It uses the full covariance
+    matrix, so witnesses with different marginal error rates/variances are
+    not silently treated as equal-variance observations. This is descriptive,
+    calibration-scope-specific, and never a truth verdict.
+    """
+    if not isinstance(error_vectors, dict) or len(error_vectors) < 2:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "reason": "at least two named witness error vectors are required",
+        }
+    if not calibration_ref or not error_definition:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "reason": "calibration reference and error definition are required",
+        }
+    if len(calibration_sha256) != 64 or any(
+        char not in "0123456789abcdefABCDEF" for char in calibration_sha256
+    ):
+        raise ValueError("calibration_sha256 must be a 64-character SHA-256 hex digest")
+    if min_cases < 3:
+        raise ValueError("min_cases must be >= 3 and chosen before the run")
+
+    vectors: dict[str, tuple[int, ...]] = {}
+    for witness_id, raw_vector in error_vectors.items():
+        if not witness_id:
+            raise ValueError("witness IDs must be non-empty")
+        raw_values = tuple(raw_vector)
+        if any(value not in (0, 1, False, True) for value in raw_values):
+            raise ValueError("error vectors must contain only binary 0/1 values")
+        vectors[witness_id] = tuple(int(value) for value in raw_values)
+
+    lengths = {len(vector) for vector in vectors.values()}
+    if len(lengths) != 1:
+        raise ValueError("all error vectors must cover the same calibration cases")
+    case_count = next(iter(lengths))
+    witness_count = len(vectors)
+    if case_count < min_cases:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "nominal_n": witness_count,
+            "case_count": case_count,
+            "min_cases": min_cases,
+            "reason": "calibration sample is smaller than the predeclared minimum",
+        }
+
+    names = sorted(vectors)
+    means = {name: sum(vectors[name]) / case_count for name in names}
+    centered = {
+        name: [value - means[name] for value in vectors[name]]
+        for name in names
+    }
+    variances = {
+        name: sum(value * value for value in centered[name]) / case_count
+        for name in names
+    }
+    zero_variance = [name for name, variance in variances.items() if variance == 0]
+    if zero_variance:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "nominal_n": witness_count,
+            "case_count": case_count,
+            "reason": "zero-variance error vectors make correlation/covariance structure uninformative",
+            "zero_variance_witnesses": zero_variance,
+        }
+
+    correlations: dict[str, dict[str, float]] = {}
+    covariances: dict[str, dict[str, float]] = {}
+    for left in names:
+        correlations[left] = {}
+        covariances[left] = {}
+        for right in names:
+            covariance = sum(
+                a * b for a, b in zip(centered[left], centered[right])
+            ) / case_count
+            covariances[left][right] = covariance
+            denominator = math.sqrt(variances[left] * variances[right])
+            correlations[left][right] = covariance / denominator
+
+    covariance_sum = sum(
+        covariances[left][right] for left in names for right in names
+    )
+    mean_marginal_variance = sum(variances.values()) / witness_count
+    if covariance_sum <= 0:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "nominal_n": witness_count,
+            "case_count": case_count,
+            "correlations": correlations,
+            "covariances": covariances,
+            "reason": "sum of the error-covariance matrix is non-positive",
+        }
+
+    shared_dependencies = []
+    metadata = lineage_metadata or {}
+    for left, right in combinations(names, 2):
+        left_meta = metadata.get(left, {})
+        right_meta = metadata.get(right, {})
+        shared = {
+            key: value
+            for key, value in left_meta.items()
+            if value and right_meta.get(key) == value
+        }
+        if shared:
+            shared_dependencies.append({
+                "left": left,
+                "right": right,
+                "shared_declared_dependencies": shared,
+            })
+
+    return {
+        "status": "ESTIMATED",
+        "nominal_n": witness_count,
+        "case_count": case_count,
+        "min_cases": min_cases,
+        "n_eff": witness_count * witness_count * mean_marginal_variance / covariance_sum,
+        "formula": "N^2 * mean(var_i) / sum(Cov_ij), equal-precision-independent reference",
+        "correlations": correlations,
+        "covariances": covariances,
+        "marginal_error_rates": means,
+        "marginal_error_variances": variances,
+        "shared_dependencies": shared_dependencies,
+        "calibration": {
+            "ref": calibration_ref,
+            "sha256": calibration_sha256.lower(),
+            "error_definition": error_definition,
+            "status": "REFERENCED_NOT_INDEPENDENTLY_VERIFIED",
+        },
+        "method_version": "error-covariance-n-eff/2",
+        "limitations": [
+            "An estimate over this calibration set only; not a universal model count.",
+            "The reference is the mean marginal error variance of this witness panel.",
+            "A dataset reference/hash does not itself verify gold-label quality.",
+            "Shared model/data/prompt metadata flags common dependencies but does not replace error calibration.",
+            "Negative covariance may yield n_eff greater than nominal N; the estimate is preserved, not silently clipped.",
+            "The estimate assumes a common paired calibration sample and an unweighted mean error rate.",
+            "No n_eff value is a truth verdict.",
+        ],
+        "semantic_truth": "NOT_ASSESSED",
+    }
 
 
 @dataclass(frozen=True)
@@ -424,7 +672,10 @@ class DGFNCGEngine:
                 "integrity_narrative": f.integrity_narrative(),
                 "independent_verdict": {
                     "hash_ok": verdict.get("hash_ok"),
+                    "integrity_pass": verdict.get("integrity_pass"),
                     "independent_pass": verdict.get("independent_pass"),
+                    "independence_level": verdict.get("independence_level"),
+                    "semantic_truth": verdict.get("semantic_truth"),
                     "receipt_present": verdict.get("receipt_present"),
                 },
             })
@@ -867,8 +1118,10 @@ class IndependentChecker:
 
     def verify_dossier(self, dossier: dict) -> dict:
         """
-        Round-trip verification of a full Reproducibility Dossier.
-        Не требует исходного движка и не видит его forced_gates.
+        Round-trip validation of dossier shape and recorded hashes.
+        Не требует исходного движка и не видит его forced_gates. This is I1
+        procedural/integrity validation, not an independent implementation or
+        a semantic truth verdict.
         """
         if dossier.get("dossier_type") != "DGF-NCG-Reproducibility-Dossier":
             return {"valid": False, "reason": "wrong dossier_type"}
@@ -905,25 +1158,43 @@ class IndependentChecker:
                 if "receipt" not in bundle:
                     all_receipt = False
 
-        # dossier_hash consistency (best-effort)
-        expected_ids = [ (s.get("bundle") or {}).get("statement", s.get("bundle") or {}).get("finding_id") 
-                         for s in statements ]
-        # simpler: just report
+        # Recompute the dossier seal from the ordered statement IDs.
+        expected_ids = []
+        for item in statements:
+            bundle = item.get("bundle") or {}
+            stmt = bundle.get("statement", bundle)
+            expected_ids.append(stmt.get("finding_id"))
+        expected_dossier_hash = canonical_hash({
+            "version": dossier.get("version"),
+            "engine_fp": dossier.get("engine_fingerprint"),
+            "finding_ids": expected_ids,
+        })
+        dossier_hash_ok = expected_dossier_hash == dossier.get("dossier_hash")
+        integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok
         return {
-            "valid": True,
+            "valid": integrity_ok,
+            "structure_valid": True,
+            "integrity_only": True,
             "hash_ok_all_statements": all_hash_ok,
+            "dossier_hash_ok": dossier_hash_ok,
+            "integrity_pass": integrity_ok,
             "receipts_present": all_receipt,
             "findings_count": len(statements),
+            "independence_level": "I1_PROCEDURAL_ONLY",
+            "semantic_truth": "NOT_ASSESSED",
             "engine_fingerprint_recorded": dossier.get("engine_fingerprint"),
             "checker_fingerprint_now": self.checker_fingerprint(),
             "evidence_boundary_respected": "forced_gates" not in str(dossier).lower() or "does not transfer internal forced" in str(dossier.get("evidence_boundary", "")),
-            "note": "Round-trip checks structural integrity of the dossier; does not re-decide truth of findings",
+            "note": "Round-trip checks structural/hash integrity of the dossier; it uses this project's checker implementation and does not establish independent implementation, independent error origin, or truth of findings",
         }
 
     def verify_statement(self, statement: dict, original_branches: list[Branch] | None = None) -> dict:
         """
-        Возвращает вердикт по statement.
-        Если переданы original_branches — дополнительно пересчитывает на чистом движке.
+        Проверяет структуру и целостность detached statement.
+
+        При original_branches выполняет повторный расчёт чистым экземпляром
+        того же DGFNCGEngine. Это полезная процедурная сверка, но не независимая
+        реализация и не независимое подтверждение содержания/истины.
         """
         # Support both old flat and new {statement, receipt} format
         if "statement" in statement and "receipt" in statement:
@@ -934,9 +1205,16 @@ class IndependentChecker:
         required = {"finding_id", "result_type", "participants", "gates", "statement_hash", "all_mandatory_passed"}
         missing = required - set(statement.keys())
         if missing:
-            return {"valid_structure": False, "reason": f"missing fields: {missing}", "independent_pass": False}
+            return {
+                "valid_structure": False,
+                "reason": f"missing fields: {missing}",
+                "integrity_pass": False,
+                "independent_pass": False,
+                "independence_level": "I1_PROCEDURAL_ONLY",
+                "semantic_truth": "NOT_ASSESSED",
+            }
 
-        # Проверка собственного хеша statement
+        # This verifies the detached payload's own hash, not the truth of its claims.
         recomputed = canonical_hash({
             "finding_id": statement["finding_id"],
             "result_type": statement["result_type"],
@@ -949,22 +1227,33 @@ class IndependentChecker:
                        if g.get("name") in {"integrity", "possibility_coverage", "causality_local",
                                             "complexity_consistency", "stability_lyapunov"})
 
-        independent_recalc = None
+        same_implementation_recalc = None
         if original_branches is not None:
             recalc = self.clean_engine.reconcile(original_branches)
             matching = [f for f in recalc if f.finding_id == statement["finding_id"]]
-            independent_recalc = {
+            same_implementation_recalc = {
                 "found_same_id": len(matching) > 0,
                 "clean_mandatory_passed": any(f.all_mandatory_passed() for f in matching) if matching else False,
+                "checker_implementation": "DGFNCGEngine",
+                "independence": "SAME_IMPLEMENTATION_FRESH_INSTANCE",
             }
 
         return {
             "valid_structure": True,
             "hash_ok": hash_ok,
+            "integrity_pass": hash_ok,
             "gates_claim_all_pass": gates_ok,
             "statement_claims_mandatory_passed": statement.get("all_mandatory_passed"),
-            "independent_recalc": independent_recalc,
-            "independent_pass": hash_ok and (independent_recalc is None or independent_recalc.get("found_same_id")),
+            "independent_recalc": same_implementation_recalc,  # legacy key; see independence label
+            "same_implementation_recalc": same_implementation_recalc,
+            "independent_pass": False,
+            "independence_level": "I1_PROCEDURAL_ONLY",
+            "independence_note": (
+                "Hash/shape validation and optional fresh-instance recalculation "
+                "use this project's own implementation. They do not establish "
+                "independent implementation, independent error origin, or semantic truth."
+            ),
+            "semantic_truth": "NOT_ASSESSED",
             "receipt_present": receipt is not None,
             "receipt_claims_no_truth": receipt.get("does_not_claim") if receipt else None,
             "checker_fingerprint": self.checker_fingerprint(),

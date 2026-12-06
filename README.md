@@ -145,7 +145,7 @@ v0.9.4-dgf, ..., v1.0.0-dgf, v1.0.0-final, v1.1.0 — все сохранены.
 ## Запуск
 
 ```bash
-python3 -m pytest -q tests/             # 29 тестов (19 colleague + 10 merge)
+python3 -m pytest -q tests/             # unit, metamorphic, lineage and calibration checks
 python3 genesis.py --out results        # полный отчёт (gates + mutations + dossier)
 python3 genesis.py --verify             # целостность журнала, хешей, инвариантов
 python3 genesis.py --mutation-lab       # MutationLab + Self-Mutation demo
@@ -178,6 +178,32 @@ Genesis Engine v1.1.0-DGF-NCG-MERGE report → results/report.json
   dossier:          round_trip_valid=True
   mutations:        2/2 changed
 ```
+
+## Свидетель не оракул · происхождение ошибок и независимость
+
+В v1.1.2 добавлены два additive-аудита поверх уже имеющихся полей `Branch.parent_ids`
+и `Branch.provenance`:
+
+- `audit_branch_lineage(branches)` обнаруживает циклы parent lineage, повторные branch IDs,
+  неразрешённые внешние parent IDs и явно общие provenance atoms/предков.
+  `NOT_RESOLVED` остаётся UNKNOWN; отсутствие общего узла в неполном снимке не доказывает
+  независимость. Ацикличность — структурный результат, не подтверждение содержания.
+- `estimate_effective_independence(error_vectors, ...)` оценивает эффективное число свидетелей
+  по ковариациям **ошибок** на общей калибровочной выборке с учётом разных маргинальных частот. Точные дубликаты error-векторов
+  дают одну эффективную линию; некоррелированные векторы могут сохранить номинальное число.
+  Без заранее заданной области, SHA калибровочного набора, определения ошибки, достаточного
+  числа случаев или вариации ошибок результат остаётся UNKNOWN.
+
+`n_eff` не является постоянной проекта и не переносится из чужого исследования.
+Совпадение имени/вендора не устанавливает независимость, а общий checkpoint/data/prompt
+отмечается как shared dependency. Такие метаданные сами по себе не заменяют измерение ошибок.
+
+**Уточнение IndependentChecker:** текущая ступень — `I1_PROCEDURAL_ONLY`.
+`hash_ok` / `integrity_pass` подтверждают целостность detached payload в границах алгоритма.
+Повторный расчёт чистым экземпляром того же `DGFNCGEngine` — это
+`SAME_IMPLEMENTATION_FRESH_INSTANCE`, а не независимая реализация. Поэтому
+`independent_pass` больше не поднимается в True только из-за совпадения собственного
+пересчёта. `semantic_truth = NOT_ASSESSED`.
 
 ## Принципиальные ограничения (в каждом Finding)
 

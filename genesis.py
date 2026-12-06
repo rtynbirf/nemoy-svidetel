@@ -199,7 +199,11 @@ def build_report(out_dir: Path) -> dict:
             "findings_count": dossier["findings_count"],
             "has_evidence_boundary": "evidence_boundary" in dossier,
             "round_trip_valid": round_trip.get("valid"),
+            "round_trip_integrity_only": round_trip.get("integrity_only"),
             "round_trip_hash_ok": round_trip.get("hash_ok_all_statements"),
+            "round_trip_dossier_hash_ok": round_trip.get("dossier_hash_ok"),
+            "round_trip_independence_level": round_trip.get("independence_level"),
+            "round_trip_semantic_truth": round_trip.get("semantic_truth"),
             "principle": "Полный переносимый пакет + round-trip без исходного движка",
         },
         "mutation_lab": {
@@ -319,7 +323,9 @@ def dossier_demo() -> int:
     print()
     checker = IndependentChecker()
     verdict = checker.verify_dossier(dossier)
-    print(f"round_trip valid: {verdict.get('valid')}")
+    print(f"round_trip integrity valid: {verdict.get('valid')} (integrity_only={verdict.get('integrity_only')})")
+    print(f"independence_level: {verdict.get('independence_level')}")
+    print(f"semantic_truth: {verdict.get('semantic_truth')}")
     print(f"hash_ok_all_statements: {verdict.get('hash_ok_all_statements')}")
     print(f"checker_fingerprint: {checker.checker_fingerprint()[:16]}...")
     return 0

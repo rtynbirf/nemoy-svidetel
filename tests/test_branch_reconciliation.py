@@ -6,7 +6,8 @@
 import unittest
 from branch_reconciliation import (
     DGFNCGEngine, Branch, ResultType, GateStatus, VERSION, kolmogorov_proxy,
-    MutationLab, IndependentChecker, QualityDiversityArchive, BehavioralAttestation
+    MutationLab, IndependentChecker, QualityDiversityArchive, BehavioralAttestation,
+    audit_branch_lineage, estimate_effective_independence,
 )
 
 
@@ -173,7 +174,14 @@ class TestDGFNCG(unittest.TestCase):
         verdict = checker.verify_statement(bundle, original_branches=[a, b])
         self.assertTrue(verdict["valid_structure"])
         self.assertTrue(verdict["hash_ok"])
-        self.assertTrue(verdict["independent_pass"])
+        self.assertTrue(verdict["integrity_pass"])
+        self.assertFalse(verdict["independent_pass"])
+        self.assertEqual(verdict["independence_level"], "I1_PROCEDURAL_ONLY")
+        self.assertEqual(verdict["semantic_truth"], "NOT_ASSESSED")
+        self.assertEqual(
+            verdict["same_implementation_recalc"]["independence"],
+            "SAME_IMPLEMENTATION_FRESH_INSTANCE",
+        )
         self.assertTrue(verdict.get("receipt_present"))
 
     def test_quality_diversity_archive(self):
@@ -229,6 +237,155 @@ class TestDGFNCG(unittest.TestCase):
         verdict = checker.verify_dossier(dossier)
         self.assertTrue(verdict["valid"])
         self.assertTrue(verdict["hash_ok_all_statements"])
+
+
+
+class TestPresenceAndErrorLineage(unittest.TestCase):
+    """Presence/provenance facts must not be promoted into truth or independence."""
+
+    def test_parent_cycle_is_a_failure(self):
+        a = branch("A", parents=("B",))
+        b = branch("B", parents=("A",))
+        result = audit_branch_lineage([a, b])
+        self.assertEqual(result["status"], "FAIL")
+        self.assertFalse(result["acyclic"])
+        self.assertTrue(result["cycles"])
+        self.assertEqual(result["semantic_truth"], "NOT_ASSESSED")
+
+    def test_unresolved_parent_is_unknown_not_absent(self):
+        a = branch("A", parents=("external-parent-not-in-this-snapshot",))
+        result = audit_branch_lineage([a])
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertEqual(result["unresolved_parent_ids"], ["external-parent-not-in-this-snapshot"])
+        self.assertEqual(result["independence_status"], "UNKNOWN")
+
+    def test_shared_provenance_is_reported_as_common_lineage(self):
+        a = Branch("A", "ctx", "origin-A", provenance=("source_root:human-set-17",))
+        b = Branch("B", "ctx", "origin-B", provenance=("source_root:human-set-17",))
+        result = audit_branch_lineage([a, b])
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(len(result["shared_dependencies"]), 1)
+        self.assertEqual(
+            result["shared_dependencies"][0]["shared_provenance_atoms"],
+            ["source_root:human-set-17"],
+        )
+        # An acyclic graph with no missing parent references still does not prove independence.
+        self.assertEqual(result["independence_status"], "UNKNOWN")
+
+    def test_distinct_roots_are_not_automatically_certified_independent(self):
+        a = Branch("A", "ctx", "origin-A", provenance=("source_root:set-A",))
+        b = Branch("B", "ctx", "origin-B", provenance=("source_root:set-B",))
+        result = audit_branch_lineage([a, b])
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["shared_dependencies"], [])
+        self.assertEqual(result["independence_status"], "UNKNOWN")
+
+    def test_duplicate_error_vectors_collapse_effective_count_to_one(self):
+        vector = (0, 0, 0, 0, 1, 1, 1, 1)
+        result = estimate_effective_independence(
+            {"judge-a": vector, "judge-b": vector, "judge-c": vector},
+            calibration_ref="calibration://semantic-errors/v1",
+            calibration_sha256="a" * 64,
+            error_definition="wrong proposition frame after human adjudication",
+            min_cases=8,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertEqual(result["nominal_n"], 3)
+        self.assertAlmostEqual(result["n_eff"], 1.0, places=8)
+        self.assertEqual(result["semantic_truth"], "NOT_ASSESSED")
+
+    def test_uncorrelated_error_vectors_preserve_nominal_effective_count(self):
+        vectors = {
+            "judge-a": (0, 0, 0, 0, 1, 1, 1, 1),
+            "judge-b": (0, 0, 1, 1, 0, 0, 1, 1),
+            "judge-c": (0, 1, 0, 1, 0, 1, 0, 1),
+        }
+        result = estimate_effective_independence(
+            vectors,
+            calibration_ref="calibration://semantic-errors/v1",
+            calibration_sha256="b" * 64,
+            error_definition="wrong proposition frame after human adjudication",
+            min_cases=8,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertAlmostEqual(result["n_eff"], 3.0, places=8)
+
+    def test_unequal_marginal_error_variances_use_covariance_estimator(self):
+        # Both witnesses have non-zero variance but different error rates:
+        # p(A)=1/3, p(B)=1/2. Their centered error vectors are orthogonal.
+        result = estimate_effective_independence(
+            {
+                "judge-a": (1, 1, 0, 0, 0, 0),
+                "judge-b": (1, 0, 1, 0, 1, 0),
+            },
+            calibration_ref="calibration://unequal-marginals",
+            calibration_sha256="9" * 64,
+            error_definition="binary error after independent human adjudication",
+            min_cases=6,
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertAlmostEqual(result["n_eff"], 2.0, places=8)
+        self.assertIn("covariances", result)
+        self.assertNotEqual(
+            result["marginal_error_variances"]["judge-a"],
+            result["marginal_error_variances"]["judge-b"],
+        )
+
+    def test_common_checkpoint_is_exposed_but_not_used_as_fake_correlation(self):
+        vectors = {
+            "judge-a": (0, 0, 0, 0, 1, 1, 1, 1),
+            "judge-b": (0, 0, 1, 1, 0, 0, 1, 1),
+        }
+        result = estimate_effective_independence(
+            vectors,
+            calibration_ref="calibration://semantic-errors/v1",
+            calibration_sha256="c" * 64,
+            error_definition="wrong proposition frame after human adjudication",
+            min_cases=8,
+            lineage_metadata={
+                "judge-a": {"checkpoint_sha256": "shared-checkpoint"},
+                "judge-b": {"checkpoint_sha256": "shared-checkpoint"},
+            },
+        )
+        self.assertEqual(result["status"], "ESTIMATED")
+        self.assertAlmostEqual(result["n_eff"], 2.0, places=8)
+        self.assertEqual(
+            result["shared_dependencies"][0]["shared_declared_dependencies"],
+            {"checkpoint_sha256": "shared-checkpoint"},
+        )
+
+    def test_n_eff_stays_unknown_without_predeclared_calibration_scope(self):
+        result = estimate_effective_independence(
+            {"judge-a": (0, 1, 0), "judge-b": (1, 0, 1)},
+            calibration_ref="",
+            calibration_sha256="d" * 64,
+            error_definition="binary error",
+            min_cases=3,
+        )
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertIsNone(result["n_eff"])
+
+    def test_n_eff_stays_unknown_when_calibration_is_too_small(self):
+        result = estimate_effective_independence(
+            {"judge-a": (0, 1, 0), "judge-b": (1, 0, 1)},
+            calibration_ref="calibration://too-small",
+            calibration_sha256="e" * 64,
+            error_definition="binary error",
+            min_cases=8,
+        )
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertIsNone(result["n_eff"])
+
+    def test_n_eff_stays_unknown_for_zero_variance_error_vector(self):
+        result = estimate_effective_independence(
+            {"judge-a": (0, 0, 0, 0), "judge-b": (0, 1, 0, 1)},
+            calibration_ref="calibration://constant-vector",
+            calibration_sha256="f" * 64,
+            error_definition="binary error",
+            min_cases=4,
+        )
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertIsNone(result["n_eff"])
 
 
 if __name__ == "__main__":

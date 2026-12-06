@@ -294,7 +294,7 @@ def verify_ledger() -> tuple[bool, int, str]:
 
 def export_dossier() -> dict:
     """Build a reproducibility dossier from the current ledger state.
-    Other organs can verify via IndependentChecker.verify_dossier()."""
+    Other organs can verify structure/hash integrity via IndependentChecker.verify_dossier(); this does not attest semantic truth or independent error origin."""
     records = read_ledger()
     if not records:
         return {"error": "ledger empty"}
