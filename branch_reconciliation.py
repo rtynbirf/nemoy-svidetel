@@ -229,13 +229,13 @@ def estimate_effective_independence(
     min_cases: int,
     lineage_metadata: dict[str, dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    """Estimate effective witness count from calibrated *error* correlation.
+    """Estimate effective witness count from calibrated binary error vectors.
 
-    Each mapping value is one witness's binary error vector over the same
-    independently referenced calibration cases (1=error, 0=no error). This is
-    a descriptive estimate, not a truth verdict or a proof that the calibration
-    labels are correct. Callers must preserve the calibration set and its
-    provenance independently.
+    The estimand is the effective number of equally precise independent
+    witnesses for the unweighted mean error rate. It uses the full covariance
+    matrix, so witnesses with different marginal error rates/variances are
+    not silently treated as equal-variance observations. This is descriptive,
+    calibration-scope-specific, and never a truth verdict.
     """
     if not isinstance(error_vectors, dict) or len(error_vectors) < 2:
         return {
@@ -263,8 +263,7 @@ def estimate_effective_independence(
         raw_values = tuple(raw_vector)
         if any(value not in (0, 1, False, True) for value in raw_values):
             raise ValueError("error vectors must contain only binary 0/1 values")
-        vector = tuple(int(value) for value in raw_values)
-        vectors[witness_id] = vector
+        vectors[witness_id] = tuple(int(value) for value in raw_values)
 
     lengths = {len(vector) for vector in vectors.values()}
     if len(lengths) != 1:
@@ -282,57 +281,52 @@ def estimate_effective_independence(
         }
 
     names = sorted(vectors)
-    for name in names:
-        vector = vectors[name]
-        if len(set(vector)) < 2:
-            return {
-                "status": "UNKNOWN",
-                "n_eff": None,
-                "nominal_n": witness_count,
-                "case_count": case_count,
-                "reason": f"error vector for {name} has zero variance; correlation is undefined",
-            }
+    means = {name: sum(vectors[name]) / case_count for name in names}
+    centered = {
+        name: [value - means[name] for value in vectors[name]]
+        for name in names
+    }
+    variances = {
+        name: sum(value * value for value in centered[name]) / case_count
+        for name in names
+    }
+    zero_variance = [name for name, variance in variances.items() if variance == 0]
+    if zero_variance:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "nominal_n": witness_count,
+            "case_count": case_count,
+            "reason": "zero-variance error vectors make correlation/covariance structure uninformative",
+            "zero_variance_witnesses": zero_variance,
+        }
 
     correlations: dict[str, dict[str, float]] = {}
+    covariances: dict[str, dict[str, float]] = {}
     for left in names:
         correlations[left] = {}
-        x = vectors[left]
-        mean_x = sum(x) / case_count
-        centered_x = [value - mean_x for value in x]
-        norm_x = math.sqrt(sum(value * value for value in centered_x))
+        covariances[left] = {}
         for right in names:
-            y = vectors[right]
-            if left == right:
-                correlation = 1.0
-            else:
-                mean_y = sum(y) / case_count
-                centered_y = [value - mean_y for value in y]
-                norm_y = math.sqrt(sum(value * value for value in centered_y))
-                denominator = norm_x * norm_y
-                if denominator == 0:
-                    return {
-                        "status": "UNKNOWN",
-                        "n_eff": None,
-                        "nominal_n": witness_count,
-                        "case_count": case_count,
-                        "reason": "pairwise error correlation is undefined",
-                    }
-                correlation = sum(
-                    a * b for a, b in zip(centered_x, centered_y)
-                ) / denominator
-            correlations[left][right] = correlation
+            covariance = sum(
+                a * b for a, b in zip(centered[left], centered[right])
+            ) / case_count
+            covariances[left][right] = covariance
+            denominator = math.sqrt(variances[left] * variances[right])
+            correlations[left][right] = covariance / denominator
 
-    correlation_sum = sum(
-        correlations[left][right] for left in names for right in names
+    covariance_sum = sum(
+        covariances[left][right] for left in names for right in names
     )
-    if correlation_sum <= 0:
+    mean_marginal_variance = sum(variances.values()) / witness_count
+    if covariance_sum <= 0:
         return {
             "status": "UNKNOWN",
             "n_eff": None,
             "nominal_n": witness_count,
             "case_count": case_count,
             "correlations": correlations,
-            "reason": "sum of the error-correlation matrix is non-positive",
+            "covariances": covariances,
+            "reason": "sum of the error-covariance matrix is non-positive",
         }
 
     shared_dependencies = []
@@ -357,9 +351,12 @@ def estimate_effective_independence(
         "nominal_n": witness_count,
         "case_count": case_count,
         "min_cases": min_cases,
-        "n_eff": witness_count * witness_count / correlation_sum,
-        "formula": "N^2 / sum(R_ij), where R is the pairwise error-correlation matrix",
+        "n_eff": witness_count * witness_count * mean_marginal_variance / covariance_sum,
+        "formula": "N^2 * mean(var_i) / sum(Cov_ij), equal-precision-independent reference",
         "correlations": correlations,
+        "covariances": covariances,
+        "marginal_error_rates": means,
+        "marginal_error_variances": variances,
         "shared_dependencies": shared_dependencies,
         "calibration": {
             "ref": calibration_ref,
@@ -367,12 +364,14 @@ def estimate_effective_independence(
             "error_definition": error_definition,
             "status": "REFERENCED_NOT_INDEPENDENTLY_VERIFIED",
         },
-        "method_version": "error-correlation-n-eff/1",
+        "method_version": "error-covariance-n-eff/2",
         "limitations": [
             "An estimate over this calibration set only; not a universal model count.",
+            "The reference is the mean marginal error variance of this witness panel.",
             "A dataset reference/hash does not itself verify gold-label quality.",
             "Shared model/data/prompt metadata flags common dependencies but does not replace error calibration.",
-            "Negative error correlation may yield n_eff greater than nominal N; the estimate is preserved, not silently clipped.",
+            "Negative covariance may yield n_eff greater than nominal N; the estimate is preserved, not silently clipped.",
+            "The estimate assumes a common paired calibration sample and an unweighted mean error rate.",
             "No n_eff value is a truth verdict.",
         ],
         "semantic_truth": "NOT_ASSESSED",
