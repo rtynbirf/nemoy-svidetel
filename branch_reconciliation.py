@@ -24,6 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict, field
 from enum import Enum
 from itertools import combinations
+import math
 from typing import Iterable, Any
 import hashlib
 import json
@@ -128,6 +129,253 @@ class Branch:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def audit_branch_lineage(branches: Iterable[Branch]) -> dict[str, Any]:
+    """Inspect parent/provenance relations without turning gaps into absence.
+
+    This checks the recorded graph only. It cannot prove that provenance is
+    complete, that two roots are truly independent, or that a Finding is true.
+    Unknown parent IDs remain explicit unresolved references.
+    """
+    items = list(branches)
+    ids = [branch.branch_id for branch in items]
+    duplicate_ids = sorted({item for item in ids if ids.count(item) > 1})
+    by_id = {branch.branch_id: branch for branch in items}
+    graph = {branch.branch_id: tuple(branch.parent_ids) for branch in items}
+
+    state: dict[str, int] = {}
+    stack: list[str] = []
+    cycles: list[list[str]] = []
+    unresolved: set[str] = set()
+
+    def visit(node: str) -> None:
+        state[node] = 1
+        stack.append(node)
+        for parent_id in graph.get(node, ()):
+            if parent_id not in graph:
+                unresolved.add(parent_id)
+                continue
+            parent_state = state.get(parent_id, 0)
+            if parent_state == 0:
+                visit(parent_id)
+            elif parent_state == 1:
+                start = stack.index(parent_id)
+                cycle = stack[start:] + [parent_id]
+                if cycle not in cycles:
+                    cycles.append(cycle)
+        stack.pop()
+        state[node] = 2
+
+    for branch_id in sorted(graph):
+        if state.get(branch_id, 0) == 0:
+            visit(branch_id)
+
+    ancestors: dict[str, set[str]] = {}
+    for branch_id in graph:
+        found: set[str] = set()
+        todo = list(graph[branch_id])
+        while todo:
+            parent_id = todo.pop()
+            if parent_id not in graph or parent_id in found:
+                continue
+            found.add(parent_id)
+            todo.extend(graph[parent_id])
+        ancestors[branch_id] = found
+
+    shared_dependencies = []
+    for left, right in combinations(sorted(by_id), 2):
+        common_ancestors = sorted(ancestors[left] & ancestors[right])
+        common_provenance = sorted(
+            set(by_id[left].provenance) & set(by_id[right].provenance)
+        )
+        if common_ancestors or common_provenance:
+            shared_dependencies.append({
+                "left": left,
+                "right": right,
+                "shared_ancestors": common_ancestors,
+                "shared_provenance_atoms": common_provenance,
+            })
+
+    if duplicate_ids or cycles:
+        status = "FAIL"
+    elif unresolved:
+        status = "UNKNOWN"
+    else:
+        status = "PASS"
+
+    return {
+        "status": status,
+        "acyclic": not cycles,
+        "duplicate_branch_ids": duplicate_ids,
+        "cycles": cycles,
+        "unresolved_parent_ids": sorted(unresolved),
+        "shared_dependencies": shared_dependencies,
+        "independence_status": "UNKNOWN",
+        "independence_note": (
+            "Recorded ancestry/provenance overlap is reported; absence of overlap "
+            "does not prove independent origin or independent error."
+        ),
+        "semantic_truth": "NOT_ASSESSED",
+    }
+
+
+def estimate_effective_independence(
+    error_vectors: dict[str, Iterable[int | bool]],
+    *,
+    calibration_ref: str,
+    calibration_sha256: str,
+    error_definition: str,
+    min_cases: int,
+    lineage_metadata: dict[str, dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Estimate effective witness count from calibrated *error* correlation.
+
+    Each mapping value is one witness's binary error vector over the same
+    independently referenced calibration cases (1=error, 0=no error). This is
+    a descriptive estimate, not a truth verdict or a proof that the calibration
+    labels are correct. Callers must preserve the calibration set and its
+    provenance independently.
+    """
+    if not isinstance(error_vectors, dict) or len(error_vectors) < 2:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "reason": "at least two named witness error vectors are required",
+        }
+    if not calibration_ref or not error_definition:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "reason": "calibration reference and error definition are required",
+        }
+    if len(calibration_sha256) != 64 or any(
+        char not in "0123456789abcdefABCDEF" for char in calibration_sha256
+    ):
+        raise ValueError("calibration_sha256 must be a 64-character SHA-256 hex digest")
+    if min_cases < 3:
+        raise ValueError("min_cases must be >= 3 and chosen before the run")
+
+    vectors: dict[str, tuple[int, ...]] = {}
+    for witness_id, raw_vector in error_vectors.items():
+        if not witness_id:
+            raise ValueError("witness IDs must be non-empty")
+        vector = tuple(int(value) for value in raw_vector)
+        if any(value not in (0, 1) for value in vector):
+            raise ValueError("error vectors must contain only binary 0/1 values")
+        vectors[witness_id] = vector
+
+    lengths = {len(vector) for vector in vectors.values()}
+    if len(lengths) != 1:
+        raise ValueError("all error vectors must cover the same calibration cases")
+    case_count = next(iter(lengths))
+    witness_count = len(vectors)
+    if case_count < min_cases:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "nominal_n": witness_count,
+            "case_count": case_count,
+            "min_cases": min_cases,
+            "reason": "calibration sample is smaller than the predeclared minimum",
+        }
+
+    names = sorted(vectors)
+    for name in names:
+        vector = vectors[name]
+        if len(set(vector)) < 2:
+            return {
+                "status": "UNKNOWN",
+                "n_eff": None,
+                "nominal_n": witness_count,
+                "case_count": case_count,
+                "reason": f"error vector for {name} has zero variance; correlation is undefined",
+            }
+
+    correlations: dict[str, dict[str, float]] = {}
+    for left in names:
+        correlations[left] = {}
+        x = vectors[left]
+        mean_x = sum(x) / case_count
+        centered_x = [value - mean_x for value in x]
+        norm_x = math.sqrt(sum(value * value for value in centered_x))
+        for right in names:
+            y = vectors[right]
+            if left == right:
+                correlation = 1.0
+            else:
+                mean_y = sum(y) / case_count
+                centered_y = [value - mean_y for value in y]
+                norm_y = math.sqrt(sum(value * value for value in centered_y))
+                denominator = norm_x * norm_y
+                if denominator == 0:
+                    return {
+                        "status": "UNKNOWN",
+                        "n_eff": None,
+                        "nominal_n": witness_count,
+                        "case_count": case_count,
+                        "reason": "pairwise error correlation is undefined",
+                    }
+                correlation = sum(
+                    a * b for a, b in zip(centered_x, centered_y)
+                ) / denominator
+            correlations[left][right] = correlation
+
+    correlation_sum = sum(
+        correlations[left][right] for left in names for right in names
+    )
+    if correlation_sum <= 0:
+        return {
+            "status": "UNKNOWN",
+            "n_eff": None,
+            "nominal_n": witness_count,
+            "case_count": case_count,
+            "correlations": correlations,
+            "reason": "sum of the error-correlation matrix is non-positive",
+        }
+
+    shared_dependencies = []
+    metadata = lineage_metadata or {}
+    for left, right in combinations(names, 2):
+        left_meta = metadata.get(left, {})
+        right_meta = metadata.get(right, {})
+        shared = {
+            key: value
+            for key, value in left_meta.items()
+            if value and right_meta.get(key) == value
+        }
+        if shared:
+            shared_dependencies.append({
+                "left": left,
+                "right": right,
+                "shared_declared_dependencies": shared,
+            })
+
+    return {
+        "status": "ESTIMATED",
+        "nominal_n": witness_count,
+        "case_count": case_count,
+        "min_cases": min_cases,
+        "n_eff": witness_count * witness_count / correlation_sum,
+        "formula": "N^2 / sum(R_ij), where R is the pairwise error-correlation matrix",
+        "correlations": correlations,
+        "shared_dependencies": shared_dependencies,
+        "calibration": {
+            "ref": calibration_ref,
+            "sha256": calibration_sha256.lower(),
+            "error_definition": error_definition,
+            "status": "REFERENCED_NOT_INDEPENDENTLY_VERIFIED",
+        },
+        "method_version": "error-correlation-n-eff/1",
+        "limitations": [
+            "An estimate over this calibration set only; not a universal model count.",
+            "A dataset reference/hash does not itself verify gold-label quality.",
+            "Shared model/data/prompt metadata flags common dependencies but does not replace error calibration.",
+            "Negative error correlation may yield n_eff greater than nominal N; the estimate is preserved, not silently clipped.",
+            "No n_eff value is a truth verdict.",
+        ],
+        "semantic_truth": "NOT_ASSESSED",
+    }
 
 
 @dataclass(frozen=True)
