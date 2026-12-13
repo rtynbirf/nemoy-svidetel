@@ -30,11 +30,13 @@ jobs:
       - name: испытание автомата (selftest)
         run: python3 pentad/pentad.py --selftest
       - name: тик автомата (наблюдение -> переход -> состояние)
+        if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 pentad/pentad.py --tick dm/ledger.jsonl --observe "https://api.github.com/repos/rtynbirf/nemoy-svidetel" --emit dm/state.json || echo "наблюдение не состоялось (сеть/лимиты) — автомат переждал"
       - name: запись (ЗАПИСАТЬ)
+        if: github.ref == 'refs/heads/main'
         run: |
           if [ -n "$(git status --porcelain dm/)" ]; then
             git config user.name "pentad-bot"
