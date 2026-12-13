@@ -5,7 +5,7 @@ on:
       - 'dm/**'
   schedule:
     - cron: '44 21 * * 3'
-  workflow_dispatch:
+  workflow_dispatch
 permissions:
   contents: write
 jobs:
@@ -13,6 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
+      - name: Verify imported finding on primary checkout
+        if: hashFiles('scripts/verify_genesis_finding.py') != ''
+        run: python3 scripts/verify_genesis_finding.py
+      - name: Checkout independent recovery clone
+        if: hashFiles('scripts/verify_genesis_finding.py') != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: independent-clone
+          fetch-depth: 0
+      - name: Verify recovered finding on independent clone
+        if: hashFiles('scripts/verify_genesis_finding.py') != ''
+        working-directory: independent-clone
+        run: python3 scripts/verify_genesis_finding.py
       - name: испытание автомата (selftest)
         run: python3 pentad/pentad.py --selftest
       - name: тик автомата (наблюдение -> переход -> состояние)
