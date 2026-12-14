@@ -1,0 +1,3 @@
+# CODEOWNERS тела «nemoy-svidetel» — владельцы обязательны к ревью
+*       @rtynbirf
+/.github/  @rtynbirf
