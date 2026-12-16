@@ -13,7 +13,7 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 45 | 8 | 90 | 2026-12-04 | 21 |
+| 49 | 11 | 165 | 2026-12-16 | 21 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
 
 # nemoy-svidetel
@@ -145,7 +145,7 @@ v0.9.4-dgf, ..., v1.0.0-dgf, v1.0.0-final, v1.1.0 — все сохранены.
 ## Запуск
 
 ```bash
-python3 -m pytest -q tests/             # 29 тестов (19 colleague + 10 merge)
+python3 -m pytest -q tests/             # 42 тестов (19 colleague + 10 merge)
 python3 genesis.py --out results        # полный отчёт (gates + mutations + dossier)
 python3 genesis.py --verify             # целостность журнала, хешей, инвариантов
 python3 genesis.py --mutation-lab       # MutationLab + Self-Mutation demo
