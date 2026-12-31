@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nemoy Conversation Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prev_hash",
+    "event_id",
+    "sequence",
+    "date",
+    "timestamp",
+    "event_type",
+    "actor",
+    "source",
+    "content",
+    "status"
+  ],
+  "properties": {
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "platform",
+        "conversation_scope",
+        "message_capture"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "conversation_scope": {
+          "type": "string"
+        },
+        "message_capture": {
+          "type": "string"
+        },
+        "source_export_id": {
+          "type": "string"
+        },
+        "source_message_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "content": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OBSERVED",
+        "IMPORTED",
+        "REDACTED",
+        "UNKNOWN"
+      ]
+    },
+    "parent_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
