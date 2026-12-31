@@ -243,6 +243,15 @@ class TestMetamorphicRelations(unittest.TestCase):
         self.assertFalse(verdict.get("hash_ok_all_statements"))
         self.assertTrue(verdict.get("dossier_hash_ok"))
 
+    def test_mr5d_dossier_rejects_forced_gates_payload(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        dossier = DGFNCGEngine(seed=45).export_reproducibility_dossier(branches)
+        dossier["forced_gates"] = {"integrity": "PASS"}
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("evidence_boundary_respected"))
+
     # ---- MR6: Branch immutability under witness ----
 
     def test_mr6_branches_immutable(self):
