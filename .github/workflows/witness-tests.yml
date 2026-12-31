@@ -29,5 +29,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Compile witness and test modules
         run: python -m compileall -q branch_reconciliation.py nemoy_witness.py tests
+      - name: Print changed-scope SHA256 values for manifest refresh
+        run: sha256sum README.md branch_reconciliation.py .github/workflows/nemoy-witness.yml .github/workflows/witness-tests.yml tests/test_branch_reconciliation.py tests/test_metamorphic.py
       - name: Run unit and metamorphic tests
         run: python -m unittest discover -s tests -v
