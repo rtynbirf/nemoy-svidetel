@@ -6,7 +6,7 @@
 import unittest
 from branch_reconciliation import (
     DGFNCGEngine, Branch, ResultType, GateStatus, VERSION, kolmogorov_proxy,
-    MutationLab, IndependentChecker, QualityDiversityArchive, BehavioralAttestation
+    MutationLab, IndependentChecker, QualityDiversityArchive, BehavioralAttestation, canonical_hash
 )
 
 
@@ -173,8 +173,30 @@ class TestDGFNCG(unittest.TestCase):
         verdict = checker.verify_statement(bundle, original_branches=[a, b])
         self.assertTrue(verdict["valid_structure"])
         self.assertTrue(verdict["hash_ok"])
-        self.assertTrue(verdict["independent_pass"])
+        self.assertTrue(verdict["integrity_pass"])
+        self.assertFalse(verdict["independent_pass"])
+        self.assertEqual(verdict["independence_level"], "I1_PROCEDURAL_ONLY")
+        self.assertEqual(verdict["independence_status"], "UNKNOWN")
+        self.assertEqual(verdict["semantic_truth"], "NOT_ASSESSED")
+        self.assertTrue(verdict["same_implementation_recalc"]["found_same_id"])
         self.assertTrue(verdict.get("receipt_present"))
+
+    def test_missing_mandatory_gate_does_not_pass(self):
+        eng = DGFNCGEngine(seed=141)
+        a = branch("A", relations=(("x", "r", "y"),))
+        b = branch("B", relations=(("x", "r", "y"),))
+        bundle = eng.reconcile([a, b])[0].to_detached_statement()
+        statement = bundle["statement"]
+        statement["gates"] = [g for g in statement["gates"] if g["name"] != "integrity"]
+        statement["statement_hash"] = canonical_hash({
+            "finding_id": statement["finding_id"],
+            "result_type": statement["result_type"],
+            "participants": tuple(statement["participants"]),
+            "gates": [(g["name"], g["status"]) for g in statement["gates"]],
+        })
+        verdict = IndependentChecker().verify_statement(bundle)
+        self.assertTrue(verdict["hash_ok"])
+        self.assertFalse(verdict["gates_claim_all_pass"])
 
     def test_quality_diversity_archive(self):
         eng = DGFNCGEngine(seed=15)
