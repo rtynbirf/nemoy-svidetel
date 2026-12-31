@@ -260,6 +260,8 @@ class TestDGFNCG(unittest.TestCase):
         dossier = eng.export_reproducibility_dossier([a, b])
         checker = IndependentChecker()
         verdict = checker.verify_dossier(dossier)
+        self.assertNotIn("forced_gates", dossier["behavioral_attestation"])
+        self.assertTrue(verdict["evidence_boundary_respected"])
         self.assertTrue(verdict["valid"])
         self.assertTrue(verdict["hash_ok_all_statements"])
 
