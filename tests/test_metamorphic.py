@@ -216,8 +216,62 @@ class TestMetamorphicRelations(unittest.TestCase):
 
         checker = IndependentChecker()
         verdict = checker.verify_dossier(dossier)
-        self.assertTrue(verdict.get("valid") or verdict.get("hash_ok_all_statements"),
-            "MR5 violated: dossier should be verifiable by IndependentChecker")
+        self.assertNotIn("forced_gates", dossier["behavioral_attestation"])
+        self.assertTrue(verdict.get("evidence_boundary_respected"))
+        self.assertTrue(verdict.get("content_hash_ok"))
+        self.assertTrue(verdict.get("valid"), "MR5 violated: dossier integrity should verify")
+        self.assertTrue(verdict.get("integrity_pass"))
+        self.assertTrue(verdict.get("hash_ok_all_statements"))
+        self.assertTrue(verdict.get("dossier_hash_ok"))
+        self.assertEqual(verdict.get("independence_level"), "I1_PROCEDURAL_ONLY")
+        self.assertEqual(verdict.get("semantic_truth"), "NOT_ASSESSED")
+
+    def test_mr5b_dossier_hash_tamper_is_rejected(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        dossier = DGFNCGEngine(seed=43).export_reproducibility_dossier(branches)
+        dossier["dossier_hash"] = "0" * 64
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("dossier_hash_ok"))
+        self.assertFalse(verdict.get("integrity_pass"))
+        self.assertFalse(verdict.get("content_hash_ok"))
+
+    def test_mr5c_statement_hash_tamper_is_rejected(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        dossier = DGFNCGEngine(seed=44).export_reproducibility_dossier(branches)
+        dossier["statements"][0]["bundle"]["statement"]["statement_hash"] = "0" * 64
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("hash_ok_all_statements"))
+        self.assertTrue(verdict.get("dossier_hash_ok"))
+        self.assertFalse(verdict.get("content_hash_ok"))
+
+    def test_mr5d_dossier_rejects_forced_gates_payload(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        dossier = DGFNCGEngine(seed=45).export_reproducibility_dossier(branches)
+        dossier["forced_gates"] = {"integrity": "PASS"}
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("evidence_boundary_respected"))
+        self.assertFalse(verdict.get("content_hash_ok"))
+
+    def test_mr5e_dossier_metadata_tamper_is_rejected(self):
+        branches = nemoy_witness.branches_from_states(make_test_states())
+        dossier = DGFNCGEngine(seed=46).export_reproducibility_dossier(branches)
+        dossier["behavioral_attestation"]["note"] = "tampered after export"
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("content_hash_ok"))
+
+    def test_mr5f_malformed_dossier_is_rejected(self):
+        checker = IndependentChecker()
+        self.assertFalse(checker.verify_dossier(None)["valid"])
+        dossier = DGFNCGEngine(seed=47).export_reproducibility_dossier([])
+        dossier["statements"] = "not-a-list"
+        self.assertFalse(checker.verify_dossier(dossier)["valid"])
 
     # ---- MR6: Branch immutability under witness ----
 

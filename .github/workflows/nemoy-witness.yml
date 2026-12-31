@@ -16,7 +16,7 @@ name: nemoy-witness (работающий свидетель пасеки)
 
 on:
   schedule:
-    - cron: "54 5 * * *"        # ежедневно в 03:13 UTC
+    - cron: "54 5 * * *"        # ежедневно в 05:54 UTC
   workflow_dispatch: {}         # ручной запуск
 
 permissions:
