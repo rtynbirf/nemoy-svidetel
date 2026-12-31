@@ -429,12 +429,16 @@ class DGFNCGEngine:
                 },
             })
         att = self.last_attestation
+        attestation_payload = att.to_dict() if att else None
+        if attestation_payload is not None:
+            # The external dossier must not disclose the producer's forced-gate state.
+            attestation_payload.pop("forced_gates", None)
         return {
             "dossier_type": "DGF-NCG-Reproducibility-Dossier",
             "version": VERSION,
             "engine_fingerprint": self.engine_fingerprint(),
             "checker_fingerprint": checker.checker_fingerprint(),
-            "behavioral_attestation": att.to_dict() if att else None,
+            "behavioral_attestation": attestation_payload,
             "findings_count": len(findings),
             "statements": statements,
             "limitations": list(self.LIMITATIONS),
