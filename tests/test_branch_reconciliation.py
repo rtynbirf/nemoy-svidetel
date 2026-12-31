@@ -209,6 +209,11 @@ class TestDGFNCG(unittest.TestCase):
         self.assertFalse(verdict["integrity_pass"])
         self.assertFalse(verdict["evidence_boundary_respected"])
 
+    def test_malformed_statement_payload_is_rejected(self):
+        checker = IndependentChecker()
+        self.assertFalse(checker.verify_statement(None)["valid_structure"])
+        self.assertFalse(checker.verify_statement({"statement": "not-an-object", "receipt": {}})["valid_structure"])
+
     def test_quality_diversity_archive(self):
         eng = DGFNCGEngine(seed=15)
         a = branch("A", relations=(("x", "r", "y"),))
@@ -262,6 +267,7 @@ class TestDGFNCG(unittest.TestCase):
         verdict = checker.verify_dossier(dossier)
         self.assertNotIn("forced_gates", dossier["behavioral_attestation"])
         self.assertTrue(verdict["evidence_boundary_respected"])
+        self.assertTrue(verdict["content_hash_ok"])
         self.assertTrue(verdict["valid"])
         self.assertTrue(verdict["hash_ok_all_statements"])
 
