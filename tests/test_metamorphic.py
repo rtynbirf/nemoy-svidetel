@@ -216,8 +216,32 @@ class TestMetamorphicRelations(unittest.TestCase):
 
         checker = IndependentChecker()
         verdict = checker.verify_dossier(dossier)
-        self.assertTrue(verdict.get("valid") or verdict.get("hash_ok_all_statements"),
-            "MR5 violated: dossier should be verifiable by IndependentChecker")
+        self.assertTrue(verdict.get("valid"), "MR5 violated: dossier integrity should verify")
+        self.assertTrue(verdict.get("integrity_pass"))
+        self.assertTrue(verdict.get("hash_ok_all_statements"))
+        self.assertTrue(verdict.get("dossier_hash_ok"))
+        self.assertEqual(verdict.get("independence_level"), "I1_PROCEDURAL_ONLY")
+        self.assertEqual(verdict.get("semantic_truth"), "NOT_ASSESSED")
+
+    def test_mr5b_dossier_hash_tamper_is_rejected(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        dossier = DGFNCGEngine(seed=43).export_reproducibility_dossier(branches)
+        dossier["dossier_hash"] = "0" * 64
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("dossier_hash_ok"))
+        self.assertFalse(verdict.get("integrity_pass"))
+
+    def test_mr5c_statement_hash_tamper_is_rejected(self):
+        states = make_test_states()
+        branches = nemoy_witness.branches_from_states(states)
+        dossier = DGFNCGEngine(seed=44).export_reproducibility_dossier(branches)
+        dossier["statements"][0]["bundle"]["statement"]["statement_hash"] = "0" * 64
+        verdict = IndependentChecker().verify_dossier(dossier)
+        self.assertFalse(verdict.get("valid"))
+        self.assertFalse(verdict.get("hash_ok_all_statements"))
+        self.assertTrue(verdict.get("dossier_hash_ok"))
 
     # ---- MR6: Branch immutability under witness ----
 
