@@ -867,6 +867,15 @@ class IndependentChecker:
     def checker_fingerprint(self) -> str:
         return canonical_hash({"checker": "IndependentChecker", "engine_fp": self.clean_engine.engine_fingerprint(), "version": VERSION})
 
+    @staticmethod
+    def _contains_key(value, key: str) -> bool:
+        """Detect a forbidden payload key without matching explanatory text."""
+        if isinstance(value, dict):
+            return key in value or any(IndependentChecker._contains_key(v, key) for v in value.values())
+        if isinstance(value, (list, tuple)):
+            return any(IndependentChecker._contains_key(v, key) for v in value)
+        return False
+
     def verify_dossier(self, dossier: dict) -> dict:
         """
         Round-trip validation of dossier shape and recorded hashes.
@@ -921,7 +930,11 @@ class IndependentChecker:
             "finding_ids": expected_ids,
         })
         dossier_hash_ok = expected_dossier_hash == dossier.get("dossier_hash")
-        integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok
+        evidence_boundary_respected = (
+            not self._contains_key(dossier, "forced_gates")
+            and "does not transfer internal forced_gates" in str(dossier.get("evidence_boundary", "")).lower()
+        )
+        integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok and evidence_boundary_respected
         return {
             "valid": integrity_ok,
             "structure_valid": True,
@@ -936,7 +949,7 @@ class IndependentChecker:
             "semantic_truth": "NOT_ASSESSED",
             "engine_fingerprint_recorded": dossier.get("engine_fingerprint"),
             "checker_fingerprint_now": self.checker_fingerprint(),
-            "evidence_boundary_respected": "forced_gates" not in str(dossier).lower() or "does not transfer internal forced" in str(dossier.get("evidence_boundary", "")),
+            "evidence_boundary_respected": evidence_boundary_respected,
             "note": "Round-trip checks structural/hash integrity of the dossier; it uses this project's checker implementation and does not establish independent implementation, independent error origin, or truth of findings",
         }
 
@@ -948,7 +961,8 @@ class IndependentChecker:
         того же DGFNCGEngine. Это полезная процедурная сверка, но не независимая
         реализация и не независимое подтверждение содержания/истины.
         """
-        # Support both old flat and new {statement, receipt} format
+        # Support both old flat and new {statement, receipt} format.
+        bundle_payload = statement
         if "statement" in statement and "receipt" in statement:
             receipt = statement["receipt"]
             statement = statement["statement"]
@@ -1003,16 +1017,19 @@ class IndependentChecker:
                 "independence": "SAME_IMPLEMENTATION_FRESH_INSTANCE",
             }
 
+        evidence_boundary_respected = not self._contains_key(bundle_payload, "forced_gates")
         return {
             "valid_structure": True,
             "hash_ok": hash_ok,
-            "integrity_pass": hash_ok,
+            "integrity_pass": hash_ok and evidence_boundary_respected,
+            "evidence_boundary_respected": evidence_boundary_respected,
             "gates_claim_all_pass": gates_ok,
             "statement_claims_mandatory_passed": statement.get("all_mandatory_passed"),
             "independent_recalc": same_implementation_recalc,  # legacy key; see independence label
             "same_implementation_recalc": same_implementation_recalc,
             "independent_pass": False,
             "independence_level": "I1_PROCEDURAL_ONLY",
+            "independence_status": "UNKNOWN",
             "independence_note": (
                 "Hash/shape validation and optional fresh-instance recalculation "
                 "use this project's own implementation. They do not establish "
