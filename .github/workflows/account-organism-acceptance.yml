@@ -1,0 +1,28 @@
+name: account-organism acceptance · nemoy-svidetel
+
+on:
+  push:
+    branches: [test/account-organism-acceptance-2026-12-15]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  witness-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # pinned setup-python
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m compileall -q .
+      - name: Run branch reconciliation, metamorphic and witness tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify append-only witness ledger hash chain
+        run: python nemoy_witness.py --verify-ledger
