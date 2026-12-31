@@ -860,16 +860,21 @@ class IndependentChecker:
     """
     I1 procedural integrity checker.
 
-    A fresh instance of the same DGFNCGEngine can verify hashes and repeat a
-    calculation. It does not establish an independent implementation, an
-    independent error origin, or semantic truth.
+    Новый экземпляр того же DGFNCGEngine может проверить хеши и повторить
+    расчёт. Это не доказывает независимость реализации, происхождения ошибок
+    или семантическую истинность результата.
     """
 
     def __init__(self):
-        self.clean_engine = DGFNCGEngine(seed=0)  # чистый экземпляр
+        self.clean_engine = DGFNCGEngine(seed=0)
 
     def checker_fingerprint(self) -> str:
-        return canonical_hash({"checker": "IndependentChecker", "engine_fp": self.clean_engine.engine_fingerprint(), "version": VERSION})
+        return canonical_hash({
+            "checker": "IndependentChecker",
+            "protocol": "I1-PROCEDURAL-INTEGRITY-1",
+            "engine_fp": self.clean_engine.engine_fingerprint(),
+            "version": VERSION,
+        })
 
     @staticmethod
     def _contains_key(value, key: str) -> bool:
@@ -880,54 +885,97 @@ class IndependentChecker:
             return any(IndependentChecker._contains_key(v, key) for v in value)
         return False
 
+    @staticmethod
+    def _invalid_dossier(reason: str) -> dict:
+        return {
+            "valid": False,
+            "structure_valid": False,
+            "integrity_only": True,
+            "integrity_pass": False,
+            "independence_level": "I1_PROCEDURAL_ONLY",
+            "independence_status": "UNKNOWN",
+            "semantic_truth": "NOT_ASSESSED",
+            "reason": reason,
+        }
+
     def verify_dossier(self, dossier: dict) -> dict:
         """
-        Round-trip validation of dossier shape and recorded hashes.
-        Не требует исходного движка и не видит его forced_gates. This is I1
-        procedural/integrity validation, not an independent implementation or
-        a semantic truth verdict.
+        Проверяет структуру, хеши statement, наличие receipt, seal и границу
+        экспорта. Не устанавливает независимость реализации или истинность.
         """
+        if not isinstance(dossier, dict):
+            return self._invalid_dossier("dossier must be an object")
         if dossier.get("dossier_type") != "DGF-NCG-Reproducibility-Dossier":
-            return {"valid": False, "reason": "wrong dossier_type"}
+            return self._invalid_dossier("wrong dossier_type")
 
         required = {"version", "engine_fingerprint", "findings_count", "statements", "dossier_hash", "evidence_boundary"}
         missing = required - set(dossier.keys())
         if missing:
-            return {"valid": False, "reason": f"missing: {missing}"}
+            return self._invalid_dossier(f"missing: {sorted(missing)}")
 
-        statements = dossier.get("statements") or []
-        if len(statements) != dossier.get("findings_count", -1):
-            return {"valid": False, "reason": "findings_count mismatch"}
+        statements = dossier.get("statements")
+        if not isinstance(statements, list):
+            return self._invalid_dossier("statements must be a list")
+        if not isinstance(dossier.get("findings_count"), int) or len(statements) != dossier["findings_count"]:
+            return self._invalid_dossier("findings_count mismatch")
 
         all_hash_ok = True
         all_receipt = True
-        for s in statements:
-            bundle = s.get("bundle") or {}
-            if "statement" in bundle:
-                stmt = bundle["statement"]
-            else:
-                stmt = bundle
-            # re-verify hash of each statement
+        expected_ids = []
+        required_statement_fields = {
+            "finding_id", "result_type", "participants", "gates",
+            "statement_hash", "all_mandatory_passed",
+        }
+
+        for item in statements:
+            if not isinstance(item, dict):
+                all_hash_ok = False
+                all_receipt = False
+                expected_ids.append(None)
+                continue
+            bundle = item.get("bundle") or {}
+            if not isinstance(bundle, dict):
+                all_hash_ok = False
+                all_receipt = False
+                expected_ids.append(None)
+                continue
+            stmt = bundle.get("statement", bundle)
+            if not isinstance(stmt, dict):
+                all_hash_ok = False
+                all_receipt = False
+                expected_ids.append(None)
+                continue
+
+            expected_ids.append(stmt.get("finding_id"))
+            if not required_statement_fields.issubset(stmt.keys()):
+                all_hash_ok = False
+                continue
+
+            gates = stmt.get("gates")
+            participants = stmt.get("participants")
+            if (
+                not isinstance(gates, list)
+                or any(not isinstance(g, dict) or "name" not in g or "status" not in g for g in gates)
+                or not isinstance(participants, (list, tuple))
+            ):
+                all_hash_ok = False
+                gates = gates if isinstance(gates, list) else []
+                gates = [g for g in gates if isinstance(g, dict)]
+                participants = participants if isinstance(participants, (list, tuple)) else []
+
             body = {
                 "finding_id": stmt.get("finding_id"),
                 "result_type": stmt.get("result_type"),
-                "participants": tuple(stmt.get("participants") or []),
-                "gates": [(g.get("name"), g.get("status")) for g in (stmt.get("gates") or [])],
+                "participants": tuple(participants),
+                "gates": [(g.get("name"), g.get("status")) for g in gates],
             }
-            recomputed = canonical_hash(body)
-            if recomputed != stmt.get("statement_hash"):
+            if canonical_hash(body) != stmt.get("statement_hash"):
                 all_hash_ok = False
-            if not (bundle.get("receipt") or stmt.get("receipt")):
-                # receipt may be at bundle level
-                if "receipt" not in bundle:
-                    all_receipt = False
 
-        # Recompute the dossier seal from the ordered statement IDs.
-        expected_ids = []
-        for item in statements:
-            bundle = item.get("bundle") or {}
-            stmt = bundle.get("statement", bundle)
-            expected_ids.append(stmt.get("finding_id"))
+            receipt = bundle.get("receipt") or stmt.get("receipt")
+            if not receipt:
+                all_receipt = False
+
         expected_dossier_hash = canonical_hash({
             "version": dossier.get("version"),
             "engine_fp": dossier.get("engine_fingerprint"),
@@ -939,6 +987,7 @@ class IndependentChecker:
             and "does not transfer internal forced_gates" in str(dossier.get("evidence_boundary", "")).lower()
         )
         integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok and evidence_boundary_respected
+
         return {
             "valid": integrity_ok,
             "structure_valid": True,
@@ -954,7 +1003,11 @@ class IndependentChecker:
             "engine_fingerprint_recorded": dossier.get("engine_fingerprint"),
             "checker_fingerprint_now": self.checker_fingerprint(),
             "evidence_boundary_respected": evidence_boundary_respected,
-            "note": "Round-trip checks structural/hash integrity of the dossier; it uses this project's checker implementation and does not establish independent implementation, independent error origin, or truth of findings",
+            "note": (
+                "Round-trip checks structural/hash integrity only; it uses this "
+                "project's checker implementation and does not establish independent "
+                "implementation, independent error origin, or truth of findings."
+            ),
         }
 
     def verify_statement(self, statement: dict, original_branches: list[Branch] | None = None) -> dict:
@@ -962,36 +1015,67 @@ class IndependentChecker:
         Проверяет структуру и целостность detached statement.
 
         При original_branches выполняет повторный расчёт чистым экземпляром
-        того же DGFNCGEngine. Это полезная процедурная сверка, но не независимая
+        того же DGFNCGEngine. Это процедурная сверка, но не независимая
         реализация и не независимое подтверждение содержания/истины.
         """
-        # Support both old flat and new {statement, receipt} format.
+        if not isinstance(statement, dict):
+            return {
+                "valid_structure": False,
+                "integrity_pass": False,
+                "independent_pass": False,
+                "independence_level": "I1_PROCEDURAL_ONLY",
+                "independence_status": "UNKNOWN",
+                "semantic_truth": "NOT_ASSESSED",
+                "reason": "statement bundle must be an object",
+            }
+
         bundle_payload = statement
         if "statement" in statement and "receipt" in statement:
-            receipt = statement["receipt"]
-            statement = statement["statement"]
+            receipt = statement.get("receipt")
+            statement = statement.get("statement")
         else:
             receipt = None
+
+        if not isinstance(statement, dict):
+            return {
+                "valid_structure": False,
+                "integrity_pass": False,
+                "independent_pass": False,
+                "independence_level": "I1_PROCEDURAL_ONLY",
+                "independence_status": "UNKNOWN",
+                "semantic_truth": "NOT_ASSESSED",
+                "reason": "statement payload must be an object",
+            }
+
         required = {"finding_id", "result_type", "participants", "gates", "statement_hash", "all_mandatory_passed"}
         missing = required - set(statement.keys())
         if missing:
             return {
                 "valid_structure": False,
-                "reason": f"missing fields: {missing}",
+                "reason": f"missing fields: {sorted(missing)}",
                 "integrity_pass": False,
                 "independent_pass": False,
                 "independence_level": "I1_PROCEDURAL_ONLY",
+                "independence_status": "UNKNOWN",
                 "semantic_truth": "NOT_ASSESSED",
             }
 
-        # This verifies the detached payload's own hash, not the truth of its claims.
-        recomputed = canonical_hash({
-            "finding_id": statement["finding_id"],
-            "result_type": statement["result_type"],
-            "participants": tuple(statement["participants"]),
-            "gates": [(g["name"], g["status"]) for g in statement["gates"]],
-        })
-        hash_ok = recomputed == statement.get("statement_hash")
+        gates = statement.get("gates")
+        participants = statement.get("participants")
+        gates_well_formed = (
+            isinstance(gates, list)
+            and all(isinstance(g, dict) and "name" in g and "status" in g for g in gates)
+        )
+        participants_well_formed = isinstance(participants, (list, tuple))
+        hash_ok = False
+        if gates_well_formed and participants_well_formed:
+            recomputed = canonical_hash({
+                "finding_id": statement["finding_id"],
+                "result_type": statement["result_type"],
+                "participants": tuple(participants),
+                "gates": [(g["name"], g["status"]) for g in gates],
+            })
+            hash_ok = recomputed == statement.get("statement_hash")
 
         mandatory_gate_names = {
             "integrity",
@@ -1000,19 +1084,18 @@ class IndependentChecker:
             "complexity_consistency",
             "stability_lyapunov",
         }
-        gate_rows = statement.get("gates", [])
-        gate_names = [g.get("name") for g in gate_rows if isinstance(g, dict)]
-        gate_map = {g.get("name"): g.get("status") for g in gate_rows if isinstance(g, dict)}
+        gate_names = [g.get("name") for g in gates if isinstance(g, dict)] if isinstance(gates, list) else []
+        gate_map = {g.get("name"): g.get("status") for g in gates if isinstance(g, dict)} if isinstance(gates, list) else {}
         gates_ok = (
-            len(gate_names) == len(gate_rows)
+            gates_well_formed
             and len(gate_names) == len(set(gate_names))
             and mandatory_gate_names.issubset(set(gate_names))
             and all(gate_map[name] == "PASS" for name in mandatory_gate_names)
         )
 
         same_implementation_recalc = None
-        if original_branches is not None:
-            recalc = self.clean_engine.reconcile(original_branches)
+        if isinstance(original_branches, (list, tuple)):
+            recalc = self.clean_engine.reconcile(list(original_branches))
             matching = [f for f in recalc if f.finding_id == statement["finding_id"]]
             same_implementation_recalc = {
                 "found_same_id": len(matching) > 0,
@@ -1029,7 +1112,7 @@ class IndependentChecker:
             "evidence_boundary_respected": evidence_boundary_respected,
             "gates_claim_all_pass": gates_ok,
             "statement_claims_mandatory_passed": statement.get("all_mandatory_passed"),
-            "independent_recalc": same_implementation_recalc,  # legacy key; see independence label
+            "independent_recalc": same_implementation_recalc,
             "same_implementation_recalc": same_implementation_recalc,
             "independent_pass": False,
             "independence_level": "I1_PROCEDURAL_ONLY",
@@ -1040,10 +1123,11 @@ class IndependentChecker:
                 "independent implementation, independent error origin, or semantic truth."
             ),
             "semantic_truth": "NOT_ASSESSED",
-            "receipt_present": receipt is not None,
-            "receipt_claims_no_truth": receipt.get("does_not_claim") if receipt else None,
+            "receipt_present": bool(receipt),
+            "receipt_claims_no_truth": receipt.get("does_not_claim") if isinstance(receipt, dict) else None,
             "checker_fingerprint": self.checker_fingerprint(),
         }
+
 
 # -------------------- Mutation Lab (v0.9.2) --------------------
 class MutationLab:
