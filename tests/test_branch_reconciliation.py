@@ -198,6 +198,17 @@ class TestDGFNCG(unittest.TestCase):
         self.assertTrue(verdict["hash_ok"])
         self.assertFalse(verdict["gates_claim_all_pass"])
 
+    def test_detached_statement_rejects_forced_gates_payload(self):
+        eng = DGFNCGEngine(seed=142)
+        a = branch("A", relations=(("x", "r", "y"),))
+        b = branch("B", relations=(("x", "r", "y"),))
+        bundle = eng.reconcile([a, b])[0].to_detached_statement()
+        bundle["forced_gates"] = {"integrity": "PASS"}
+        verdict = IndependentChecker().verify_statement(bundle)
+        self.assertTrue(verdict["hash_ok"])
+        self.assertFalse(verdict["integrity_pass"])
+        self.assertFalse(verdict["evidence_boundary_respected"])
+
     def test_quality_diversity_archive(self):
         eng = DGFNCGEngine(seed=15)
         a = branch("A", relations=(("x", "r", "y"),))
