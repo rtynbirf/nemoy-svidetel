@@ -101,7 +101,7 @@ gh workflow run nemoy-witness.yml --repo rtynbirf/nemoy-svidetel
 
 - **`nemoy_witness.py`** — скрипт свидетельства: читает factum/meta/noosetka через GitHub API, производит DGF-NCG Findings, пишет в `WITNESS_LEDGER.jsonl`
 - **`WITNESS_LEDGER.jsonl`** — append-only соты с sha256-chain, anchor `sha256('NEMOY-WITNESS')[:12]`
-- **`.github/workflows/nemoy-witness.yml`** — daily cron `13 3 * * *` + dispatch
+- **`.github/workflows/nemoy-witness.yml`** — daily cron `54 5 * * *` (05:54 UTC) + dispatch
 - CLI modes: `--witness`, `--verify-ledger`, `--last`, `--dossier`
 - README обновлён секцией «Работающий механизм пасеки»
 
@@ -111,11 +111,11 @@ gh workflow run nemoy-witness.yml --repo rtynbirf/nemoy-svidetel
 
 - **Self-Mutation** (v0.9.3-dgf): `force_gate_status()` + `engine_fingerprint()`. Свидетель сам может быть сломан — и это должно быть видно.
 - **Detached Statement + Receipt** (v0.9.4-dgf): `Finding.to_detached_statement()` — SCITT-inspired. Receipt ≠ truth.
-- **IndependentChecker** (v0.9.4-dgf): `verify_statement()` + `verify_dossier()` без `forced_gates` исходного движка. Лестница I1→I2.
+- **IndependentChecker**: current level is `I1_PROCEDURAL_ONLY`; same-implementation recalculation is not independent (`independent_pass=False`, `independence_status=UNKNOWN`). I2+ is NOT ESTABLISHED.
 - **Behavioral Attestation** (v0.9.6-dgf): `BehavioralAttestation` — runtime запись каждого прогона reconcile. Фиксирует поведение свидетеля, не истину findings.
 - **Integrity Narrative + Evidence Boundary** (v0.9.7-dgf): `Finding.integrity_narrative()` — что проверено / residual / evidence boundary.
-- **Reproducibility Dossier** (v0.9.8-dgf): `engine.export_reproducibility_dossier()` — полный переносимый пакет с `dossier_hash`.
-- **Dossier Round-Trip Verification** (v0.9.9-dgf): `IndependentChecker.verify_dossier(dossier)` — единый вердикт без исходного движка.
+- **Reproducibility Dossier v2**: statement hashes + ordered manifest seal + full `dossier_content_hash`; external export excludes internal `forced_gates`.
+- **Dossier verification**: `valid` means structural/hash/receipt/evidence-boundary integrity only; it does not assert independent implementation or semantic truth.
 - **Quality-Diversity Archive** (v1.0.0-dgf): `QualityDiversityArchive` — сохранение множества альтернатив (ничего не исключать).
 
 **Сохранено из нашего v0.8.3 (коллега выбросил — мы вернули):**
@@ -145,7 +145,7 @@ v0.9.4-dgf, ..., v1.0.0-dgf, v1.0.0-final, v1.1.0 — все сохранены.
 ## Запуск
 
 ```bash
-python3 -m pytest -q tests/             # 42 тестов (19 colleague + 10 merge)
+python3 -m unittest discover -s tests -v  # unit + metamorphic suite
 python3 genesis.py --out results        # полный отчёт (gates + mutations + dossier)
 python3 genesis.py --verify             # целостность журнала, хешей, инвариантов
 python3 genesis.py --mutation-lab       # MutationLab + Self-Mutation demo
@@ -175,7 +175,7 @@ Genesis Engine v1.1.0-DGF-NCG-MERGE report → results/report.json
   self-mutation:    fingerprints_differ=True
   detached_stmts:   24
   qd_archive:       diversity=23
-  dossier:          round_trip_valid=True
+  dossier:          integrity_valid=True (I1; semantic_truth=NOT_ASSESSED)
   mutations:        2/2 changed
 ```
 
@@ -189,6 +189,7 @@ Genesis Engine v1.1.0-DGF-NCG-MERGE report → results/report.json
 - Ляпуновская проверка — численная по конечным возмущениям, не аналитическая.
 - Markov-blanket здесь — эвристическая локализация, не полный граф зависимостей.
 - Receipt не доказывает истинность содержания, полноту раскрытия, не является разрешением на действие.
+- IndependentChecker подтверждает только I1-процедурную целостность; независимая реализация и независимое происхождение ошибок (I2+) NOT ESTABLISHED.
 
 ## Родословная
 
