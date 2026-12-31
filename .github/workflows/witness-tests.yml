@@ -30,7 +30,7 @@ jobs:
       - name: Compile witness and test modules
         run: python -m compileall -q branch_reconciliation.py nemoy_witness.py tests
       - name: Print changed-scope SHA256 values for manifest refresh
-        run: sha256sum README.md branch_reconciliation.py .github/workflows/nemoy-witness.yml .github/workflows/witness-tests.yml tests/test_branch_reconciliation.py tests/test_metamorphic.py
+        run: sha256sum README.md WITNESS_LEDGER.jsonl branch_reconciliation.py .github/workflows/nemoy-witness.yml .github/workflows/witness-tests.yml tests/test_branch_reconciliation.py tests/test_metamorphic.py
       - name: Verify tracked SHA256 entries
         run: sha256sum -c SHA256SUMS.txt
       - name: Run unit and metamorphic tests
