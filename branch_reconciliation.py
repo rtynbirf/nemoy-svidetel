@@ -433,8 +433,9 @@ class DGFNCGEngine:
         if attestation_payload is not None:
             # The external dossier must not disclose the producer's forced-gate state.
             attestation_payload.pop("forced_gates", None)
-        return {
+        dossier = {
             "dossier_type": "DGF-NCG-Reproducibility-Dossier",
+            "dossier_schema_version": 2,
             "version": VERSION,
             "engine_fingerprint": self.engine_fingerprint(),
             "checker_fingerprint": checker.checker_fingerprint(),
@@ -449,6 +450,9 @@ class DGFNCGEngine:
                 "finding_ids": [f.finding_id for f in findings],
             }),
         }
+
+        dossier["dossier_content_hash"] = canonical_hash(dossier)
+        return dossier
 
     def _apply_force(self, gate: GateResult) -> GateResult:
         """Если gate принуждён — возвращаем принуждённый статус."""
@@ -908,10 +912,15 @@ class IndependentChecker:
         if dossier.get("dossier_type") != "DGF-NCG-Reproducibility-Dossier":
             return self._invalid_dossier("wrong dossier_type")
 
-        required = {"version", "engine_fingerprint", "findings_count", "statements", "dossier_hash", "evidence_boundary"}
+        required = {"version", "engine_fingerprint", "findings_count", "statements", "dossier_hash", "evidence_boundary", "dossier_schema_version", "dossier_content_hash"}
         missing = required - set(dossier.keys())
         if missing:
             return self._invalid_dossier(f"missing: {sorted(missing)}")
+
+        if dossier.get("dossier_schema_version") != 2:
+            return self._invalid_dossier("unsupported dossier_schema_version")
+        content_payload = {k: v for k, v in dossier.items() if k != "dossier_content_hash"}
+        content_hash_ok = canonical_hash(content_payload) == dossier.get("dossier_content_hash")
 
         statements = dossier.get("statements")
         if not isinstance(statements, list):
@@ -986,7 +995,7 @@ class IndependentChecker:
             not self._contains_key(dossier, "forced_gates")
             and "does not transfer internal forced_gates" in str(dossier.get("evidence_boundary", "")).lower()
         )
-        integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok and evidence_boundary_respected
+        integrity_ok = all_hash_ok and all_receipt and dossier_hash_ok and evidence_boundary_respected and content_hash_ok
 
         return {
             "valid": integrity_ok,
@@ -994,6 +1003,7 @@ class IndependentChecker:
             "integrity_only": True,
             "hash_ok_all_statements": all_hash_ok,
             "dossier_hash_ok": dossier_hash_ok,
+            "content_hash_ok": content_hash_ok,
             "integrity_pass": integrity_ok,
             "receipts_present": all_receipt,
             "findings_count": len(statements),
