@@ -216,6 +216,8 @@ class TestMetamorphicRelations(unittest.TestCase):
 
         checker = IndependentChecker()
         verdict = checker.verify_dossier(dossier)
+        self.assertNotIn("forced_gates", dossier["behavioral_attestation"])
+        self.assertTrue(verdict.get("evidence_boundary_respected"))
         self.assertTrue(verdict.get("valid"), "MR5 violated: dossier integrity should verify")
         self.assertTrue(verdict.get("integrity_pass"))
         self.assertTrue(verdict.get("hash_ok_all_statements"))
