@@ -66,7 +66,7 @@ nemoy-svidetel — не изолированный артефакт. Это ра
 - **`nemoy_witness.py`** — скрипт, который читает состояние трёх органов пасеки
   (factum/meta/noosetka) через GitHub API, производит DGF-NCG Findings, пишет
   их в append-only `WITNESS_LEDGER.jsonl` с sha256-chain.
-- **`.github/workflows/nemoy-witness.yml`** — cron `13 3 * * *` (daily 03:13 UTC)
+- **`.github/workflows/nemoy-witness.yml`** — cron `13 3 * * *` (daily 05:54 UTC)
   + workflow_dispatch. Каждый запуск добавляет одну запись в ledger.
 - **`WITNESS_LEDGER.jsonl`** — append-only соты. anchor `sha256('NEMOY-WITNESS')[:12]`.
   Каждая запись: `prev_hash = sha256(prev raw line)[:12]`. Доступна другим органам.
