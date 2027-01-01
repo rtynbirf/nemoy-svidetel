@@ -2,7 +2,7 @@
  "hologram": 1,
  "root": "05393409d291731dbd910eddfe4e16fec33ece40a1f7596a123db6d32aaa96de",
  "n": 95,
- "storage": 89,
+ "storage": 61,
  "r": 3,
  "self": {
   "name": "nemoy-svidetel",
@@ -394,10 +394,28 @@
  ],
  "flesh": [
   {
+   "name": "domovenok",
+   "desc": "🏠 Командный центр дома: задачи, комнаты, расходы и индекс порядка. Next.js 16 · TypeScript · Prisma · Vitest · зелёный CI",
+   "lang": "TypeScript",
+   "cluster": ""
+  },
+  {
+   "name": "language-through-the-ages",
+   "desc": "Язык сквозь эпохи — автономная HTML-экспозиция: семь способов мыслить язык (7 эпох × 7 гарнитур, эпистемические комментарии)",
+   "lang": "HTML",
+   "cluster": ""
+  },
+  {
    "name": "lex-naturae",
    "desc": "Lex Naturae — claim/evidence ledger. Separates observations from hypotheses, philosophical principles and institutional rules. Machine-verifiable: CSV cell extraction, excerpt verification, SHA-256 ar",
    "lang": "Python",
    "cluster": ""
+  },
+  {
+   "name": "os-forge",
+   "desc": "OS-FORGE v0.1.1 — самодостаточный автономный батник: карта среды (железо+ОС по фактам) → решение → сеть (репозиторий пунктов) → сборка актуальной ОС → готовый ISO с манифестом. Windows (cmd+PowerShell",
+   "lang": "Python",
+   "cluster": "OS"
   },
   {
    "name": "ruvson-rse2",
